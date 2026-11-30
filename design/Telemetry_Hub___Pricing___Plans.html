@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>Telemetry Hub</title><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"surface":"#12131d","inverse-primary":"#6d3bd7","on-tertiary-fixed-variant":"#005236","surface-tint":"#d0bcff","primary-fixed":"#e9ddff","surface-container-lowest":"#0c0d17","on-secondary-container":"#00424e","inverse-on-surface":"#2f303b","on-surface":"#e2e1f0","tertiary-fixed-dim":"#4edea3","on-tertiary":"#003824","secondary-container":"#03b5d3","surface-container-highest":"#33343f","inverse-surface":"#e2e1f0","on-primary":"#3c0091","on-surface-variant":"#cbc3d7","outline-variant":"#494454","secondary-fixed":"#acedff","primary":"#d0bcff","on-secondary":"#003640","primary-container":"#a078ff","on-tertiary-fixed":"#002113","secondary":"#4cd7f6","secondary-fixed-dim":"#4cd7f6","primary-fixed-dim":"#d0bcff","surface-container-high":"#282934","on-primary-container":"#340080","on-secondary-fixed":"#001f26","background":"#12131d","on-background":"#e2e1f0","error":"#ffb4ab","surface-container-low":"#1a1b25","tertiary":"#4edea3","on-error":"#690005","surface-variant":"#33343f","on-primary-fixed":"#23005c","tertiary-fixed":"#6ffbbe","surface-dim":"#12131d","surface-bright":"#383844","outline":"#958ea0","surface-container":"#1e1f2a","on-primary-fixed-variant":"#5516be","on-tertiary-container":"#00311f","error-container":"#93000a","on-secondary-fixed-variant":"#004e5c","tertiary-container":"#00a572","on-error-container":"#ffdad6"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-xs":"0.25rem","space-sm":"0.5rem","gutter-mobile":"1rem","margin":"3rem","margin-mobile":"1.25rem","space-lg":"1.5rem","gutter":"1.5rem","space-xl":"2.5rem","space-md":"1rem"},"fontFamily":{"headline-lg":["Inter"],"display-hero-mobile":["Inter"],"body-md":["Inter"],"headline-sm":["Inter"],"headline-md":["Inter"],"label-caps":["JetBrains Mono"],"display-hero":["Inter"],"body-lg":["Inter"],"code-sm":["JetBrains Mono"],"code-lg":["JetBrains Mono"],"body-sm":["Inter"]},"fontSize":{"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"600"}],"display-hero-mobile":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"22px","letterSpacing":"0em","fontWeight":"400"}],"headline-sm":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-caps":["10px",{"lineHeight":"14px","letterSpacing":"0.08em","fontWeight":"600"}],"display-hero":["56px",{"lineHeight":"64px","letterSpacing":"-0.03em","fontWeight":"700"}],"body-lg":["16px",{"lineHeight":"26px","letterSpacing":"-0.005em","fontWeight":"400"}],"code-sm":["11px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"500"}],"code-lg":["14px",{"lineHeight":"22px","letterSpacing":"-0.01em","fontWeight":"500"}],"body-sm":["12px",{"lineHeight":"18px","letterSpacing":"0.01em","fontWeight":"400"}]}}}}</script></head><body class="bg-background font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="h-16 max-w-7xl mx-auto px-gutter flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md flex-shrink-0"><a class="flex items-center gap-space-sm group" data-path="product" href="#"><img alt="Telemetry Hub Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBP73cDwUbUgVxMKIBKkx3llAV6TIzOr2cN8etSln3isXBr1-vcs2fwjTALY4mQZQoORoEGlJ5XChd58erV8DkTuhCrehUe7UR988co_k8v8Uvoa4N-eQIO5h4ZI1Yl2wwTJGaHXEOBfVv7NP1dJWbwQ_aviTxi1n_pGaOgk9jjKmmD9uj20zWnLVyLHCtCe6SZqkJkLz0oM-FEAWaQEezFE6xgvfvAHWf6bcLHExyN"/><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight group-hover:text-primary transition-colors">Telemetry Hub</span></a><div class="hidden sm:inline-flex items-center gap-1.5 px-space-xs py-0.5 rounded-full bg-tertiary/10 text-tertiary font-label-caps text-label-caps"><span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>v2.4 LIVE</div></div><nav class="hidden lg:flex items-center gap-space-lg" data-active-classes="text-primary font-headline-sm"><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="product" href="#">Product</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="features" href="#">Features</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="live-demo" href="#">Live Demo</a><a aria-current="page" class="transition-colors text-primary font-headline-sm" data-path="pricing" href="#">Pricing</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="documentation" href="#">Documentation</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="customers" href="#">Customers</a></nav><div class="flex items-center gap-space-md flex-shrink-0"><a class="hidden sm:inline-block font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="sign-in" href="#">Sign in</a><a class="inline-flex items-center justify-center px-space-md py-space-xs rounded bg-gradient-to-r from-inverse-primary via-primary-container to-primary text-on-primary font-body-sm text-body-sm shadow-[0_0_16px_rgba(160,120,255,0.35)] hover:shadow-[0_0_24px_rgba(208,188,255,0.6)] transition-all" data-path="trial" href="#">Start Free Trial</a><div class="flex items-center gap-space-xs pl-space-xs"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-outline-variant/30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7B9DT44DZmhlu43YFoJDmPBi18tzbS8ibhwKn5z8kY6DVvw1JC4WVdbrKXaqPU1D32HjrMHYT-9ewF7b6A8O2_57YmbP1kRMo8O1SE4MDNAHImyrk0jJorbBcEfvpVBG7ewJPk9M8ZsoXY_rEwNoGE1X4CDaq_2f2gscK9DXS-apX78lnOP51SPLazG-uTINnRoS-9A3cZYg4plx8qUk3C9iBnkOE8D6ZoDR22CA"/></div></div></div></header><main class="w-full pt-16 bg-background relative min-h-screen"><div class="flex flex-col w-full">
+<!-- Radial Ambient Lighting (Restricted in parent bounds) -->
+<div class="relative w-full overflow-hidden">
+<div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[720px] h-[360px] bg-primary-container/15 rounded-full blur-[120px] pointer-events-none"></div>
+<div class="absolute top-80 right-10 w-[420px] h-[280px] bg-secondary/10 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="absolute top-[800px] left-12 w-[380px] h-[300px] bg-tertiary/10 rounded-full blur-[110px] pointer-events-none"></div>
+<!-- Header & Pitch Section -->
+<section class="max-w-7xl mx-auto px-gutter pt-space-xl pb-space-lg text-center relative z-10">
+<div class="inline-flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container-high shadow-md mb-space-md">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-caps text-label-caps text-secondary uppercase tracking-widest">Telemetry Hub Fleet Billing v2.4</span>
+</div>
+<h1 class="font-display-hero text-display-hero text-on-surface tracking-tight max-w-4xl mx-auto mb-space-md">
+        Transparent, Predictable Pricing for <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-tertiary">Teams of Every Scale</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-space-xl">
+        Pay only for what you ingest. No per-seat penalties, no surprise data overage fees, 100% free tier included.
+      </p>
+<!-- Billing Cycle Switcher -->
+<div class="inline-flex items-center bg-surface-container-low p-1.5 rounded-full shadow-lg relative">
+<button class="px-space-md py-space-xs rounded-full font-headline-sm text-body-md transition-all duration-200 text-on-surface-variant hover:text-on-surface" id="billing-monthly">
+          Monthly Billing
+        </button>
+<button class="px-space-md py-space-xs rounded-full font-headline-sm text-body-md transition-all duration-200 bg-primary-container text-on-primary-container shadow-md flex items-center gap-2" id="billing-annual">
+<span>Annual Billing</span>
+<span class="font-label-caps text-label-caps px-2 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-bold uppercase tracking-wider">Save 20%</span>
+</button>
+</div>
+</section>
+<!-- 3 Pricing Tier Cards (Asymmetrical / Bento Elevated) -->
+<section class="max-w-7xl mx-auto px-gutter py-space-md relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-lg items-stretch">
+<!-- CARD 1: Developer / Starter -->
+<div class="flex flex-col justify-between bg-surface-container-low rounded-xl p-space-lg shadow-xl relative transition-transform duration-300 hover:-translate-y-1">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-label-caps text-label-caps text-on-surface-variant tracking-wider uppercase">Sandbox &amp; Prototypes</span>
+<span class="material-symbols-outlined text-secondary">terminal</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-space-xs">Developer</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-lg">Perfect for side projects, edge microservices &amp; early validation.</p>
+<div class="mb-space-lg">
+<div class="flex items-baseline gap-1">
+<span class="font-display-hero text-display-hero text-on-surface tracking-tight">$0</span>
+<span class="font-body-md text-body-md text-outline">/ month</span>
+</div>
+<p class="font-code-sm text-code-sm text-tertiary mt-1">Forever Free Tier • Zero Credit Card</p>
+</div>
+<div class="h-px w-full bg-surface-container-highest mb-space-lg"></div>
+<div class="space-y-space-sm mb-space-xl">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-lg">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface"><strong class="text-on-surface font-semibold">500k</strong> telemetry events / day</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-lg">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface"><strong class="text-on-surface font-semibold">3 days</strong> full-trace retention</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-lg">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface"><strong class="text-on-surface font-semibold">10 monitored nodes</strong> / containers</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-lg">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Community Discord Support</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-lg">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">OpenTelemetry native export</span>
+</div>
+</div>
+</div>
+<a class="w-full text-center py-space-sm px-space-md rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-headline-sm text-body-md shadow-md transition-all" href="#">
+            Start Building Free
+          </a>
+</div>
+<!-- CARD 2: Pro / Team (Featured Cockpit Highlight) -->
+<div class="flex flex-col justify-between bg-surface-container rounded-xl p-space-lg shadow-2xl relative transition-transform duration-300 hover:-translate-y-1.5 ring-2 ring-primary/60 shadow-[0_0_36px_rgba(160,120,255,0.25)]">
+<!-- Floating badge -->
+<div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-space-md py-1 rounded-full bg-gradient-to-r from-inverse-primary to-primary-container text-on-primary font-label-caps text-label-caps uppercase tracking-widest shadow-lg flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm">stars</span>
+            Most Deployed Across SREs
+          </div>
+<div>
+<div class="flex items-center justify-between mb-space-md mt-1">
+<span class="font-label-caps text-label-caps text-primary tracking-wider uppercase">Production Environments</span>
+<span class="material-symbols-outlined text-primary">speed</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-space-xs">Pro Fleet</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-lg">For scaling engineering orgs needing automated triage &amp; sub-second logs.</p>
+<div class="mb-space-lg">
+<div class="flex items-baseline gap-1">
+<span class="font-display-hero text-display-hero text-on-surface tracking-tight" id="pro-price">$71</span>
+<span class="font-body-md text-body-md text-outline">/ month</span>
+</div>
+<p class="font-code-sm text-code-sm text-primary mt-1" id="pro-period">Billed annually ($852/yr) • or $89 month-to-month</p>
+</div>
+<div class="h-px w-full bg-surface-container-highest mb-space-lg"></div>
+<div class="space-y-space-sm mb-space-xl">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-tertiary text-lg">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface"><strong class="text-on-surface font-semibold">25M events</strong> included/mo</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-tertiary text-lg">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">$0.15 per additional 1M overage</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-tertiary text-lg">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface"><strong class="text-on-surface font-semibold">30 days</strong> full-fidelity retention</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-tertiary text-lg">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface"><strong class="text-on-surface font-semibold">Unlimited nodes</strong> &amp; telemetry agents</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-tertiary text-lg">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Automated anomaly root-cause detection</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-tertiary text-lg">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Slack, PagerDuty &amp; Webhook alerts</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-tertiary text-lg">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">SAML SSO &amp; RBAC Team controls</span>
+</div>
+</div>
+</div>
+<a class="w-full text-center py-space-sm px-space-md rounded bg-gradient-to-r from-inverse-primary via-primary-container to-primary text-on-primary font-headline-sm text-body-md shadow-[0_0_24px_rgba(160,120,255,0.45)] hover:shadow-[0_0_32px_rgba(208,188,255,0.7)] transition-all" href="#">
+            Start 14-Day Free Trial
+          </a>
+</div>
+<!-- CARD 3: Enterprise -->
+<div class="flex flex-col justify-between bg-surface-container-low rounded-xl p-space-lg shadow-xl relative transition-transform duration-300 hover:-translate-y-1">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-label-caps text-label-caps text-on-surface-variant tracking-wider uppercase">High-Scale Infrastructure</span>
+<span class="material-symbols-outlined text-tertiary">hub</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-space-xs">Enterprise</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-lg">For multi-cluster distributed architectures &amp; critical uptime guarantees.</p>
+<div class="mb-space-lg">
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg text-headline-lg text-on-surface tracking-tight">From $499</span>
+<span class="font-body-md text-body-md text-outline">/ mo</span>
+</div>
+<p class="font-code-sm text-code-sm text-secondary mt-1">Tiered volume ingestion • Custom MSA</p>
+</div>
+<div class="h-px w-full bg-surface-container-highest mb-space-lg"></div>
+<div class="space-y-space-sm mb-space-xl">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-lg">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface"><strong class="text-on-surface font-semibold">Custom volume</strong> with tiered scale breaks</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-lg">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface"><strong class="text-on-surface font-semibold">1-Year</strong> cold S3/GCS telemetry archive</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-lg">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Dedicated Support Engineer &amp; <strong class="text-on-surface font-semibold">99.999% SLA</strong></span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-lg">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Self-hosted VPC or Dedicated Cloud Cluster</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-lg">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">SOC2 Type II, HIPAA &amp; FedRAMP readiness</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-lg">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Custom retention policies by service tag</span>
+</div>
+</div>
+</div>
+<a class="w-full text-center py-space-sm px-space-md rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-headline-sm text-body-md shadow-md transition-all" href="#">
+            Contact Infrastructure Specialist
+          </a>
+</div>
+</div>
+</section>
+<!-- REAL-TIME COST CALCULATOR SECTION -->
+<section class="max-w-7xl mx-auto px-gutter py-space-xl relative z-10">
+<div class="bg-surface-container-low rounded-xl p-space-lg lg:p-space-xl shadow-2xl relative overflow-hidden">
+<!-- Glow highlight behind canvas -->
+<div class="absolute -right-20 -bottom-20 w-96 h-96 bg-primary-container/10 rounded-full blur-[90px] pointer-events-none"></div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
+<!-- Left Column: Controls & Dynamic Slider -->
+<div class="lg:col-span-7">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-secondary-container/20 text-secondary font-label-caps text-label-caps uppercase tracking-wider mb-space-sm">
+<span class="material-symbols-outlined text-sm">calculate</span>
+              Interactive Cost Estimator
+            </div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-space-xs">
+              Simulate Your Workload Ingestion
+            </h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-lg">
+              Adjust the slider to simulate your daily span and metric throughput. Compare how much Telemetry Hub saves over conventional log aggregators.
+            </p>
+<!-- Slider Control Component -->
+<div class="bg-surface-container p-space-md rounded-lg mb-space-lg">
+<div class="flex justify-between items-center mb-space-sm">
+<span class="font-body-md text-body-md text-on-surface">Daily Telemetry Ingestion</span>
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg text-headline-lg text-secondary font-code-lg" id="slider-display-val">25</span>
+<span class="font-code-lg text-code-lg text-on-surface">Million events / day</span>
+</div>
+</div>
+<input class="w-full h-2 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-primary" id="volume-slider" max="100" min="1" type="range" value="25"/>
+<div class="flex justify-between text-on-surface-variant font-code-sm text-code-sm mt-space-xs">
+<span>1M/day</span>
+<span>25M/day</span>
+<span>50M/day</span>
+<span>75M/day</span>
+<span>100M/day</span>
+</div>
+</div>
+<!-- Ingestion Architecture Metric Mini-Badges -->
+<div class="grid grid-cols-3 gap-space-sm">
+<div class="p-space-sm rounded bg-surface-container">
+<div class="font-code-sm text-code-sm text-outline">EST. MONTHLY SPANS</div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-code-lg mt-0.5" id="metric-monthly-events">750M</div>
+</div>
+<div class="p-space-sm rounded bg-surface-container">
+<div class="font-code-sm text-code-sm text-outline">QUERY LATENCY</div>
+<div class="font-headline-sm text-headline-sm text-tertiary font-code-lg mt-0.5">&lt; 14ms p99</div>
+</div>
+<div class="p-space-sm rounded bg-surface-container">
+<div class="font-code-sm text-code-sm text-outline">INDEX OVERHEAD</div>
+<div class="font-headline-sm text-headline-sm text-secondary font-code-lg mt-0.5">0.0% (Zero Index)</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Visual Comparison Graph & Savings Box -->
+<div class="lg:col-span-5 flex flex-col gap-space-md">
+<div class="bg-surface-container p-space-lg rounded-lg shadow-xl relative">
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Estimated Monthly Invoice</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary/15 text-tertiary font-code-sm text-code-sm">~60% Cost Reduction</span>
+</div>
+<!-- Price delta readout -->
+<div class="space-y-space-md mb-space-lg">
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-body-sm text-body-sm text-on-surface flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+                      Telemetry Hub
+                    </span>
+<span class="font-headline-md text-headline-md text-primary font-code-lg" id="hub-price-calc">$195/mo</span>
+</div>
+<div class="w-full bg-surface-container-highest h-3 rounded-full overflow-hidden">
+<div class="bg-gradient-to-r from-inverse-primary to-primary h-full rounded-full transition-all duration-300" id="hub-bar" style="width: 38%;"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-outline"></span>
+                      Legacy APM Competitor
+                    </span>
+<span class="font-headline-md text-headline-md text-outline font-code-lg" id="legacy-price-calc">$480/mo</span>
+</div>
+<div class="w-full bg-surface-container-highest h-3 rounded-full overflow-hidden">
+<div class="bg-outline-variant h-full rounded-full w-full"></div>
+</div>
+</div>
+</div>
+<!-- Savings computation ticker -->
+<div class="p-space-sm rounded bg-surface-container-high flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary">savings</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Annual Infrastructure Savings</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-tertiary font-code-lg" id="annual-savings-calc">+$3,420/yr</span>
+</div>
+</div>
+<!-- Instant Trial Trigger Banner -->
+<div class="bg-gradient-to-br from-surface-container to-surface-container-high p-space-md rounded-lg flex items-center justify-between">
+<div>
+<p class="font-headline-sm text-headline-sm text-on-surface">No Commitments</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Self-service ingestion key created in 45 seconds.</p>
+</div>
+<a class="px-space-md py-space-xs rounded bg-primary text-on-primary font-headline-sm text-body-md shadow-md hover:bg-primary-fixed transition-colors" href="#">
+                Claim Keys
+              </a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- COMPREHENSIVE FEATURE COMPARISON MATRIX -->
+<section class="max-w-7xl mx-auto px-gutter py-space-xl relative z-10">
+<div class="text-center max-w-3xl mx-auto mb-space-xl">
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-widest">Granular Breakdown</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mt-1 mb-space-xs">
+          Architected for SRE Teams Who Value Details
+        </h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Complete comparison across ingest protocols, retention models, high-availability architecture, and compliance standards.
+        </p>
+</div>
+<!-- Feature Table Container -->
+<div class="bg-surface-container-low rounded-xl shadow-2xl overflow-x-auto">
+<table class="w-full text-left border-collapse min-w-[720px]">
+<!-- Sticky Table Head -->
+<thead>
+<tr class="bg-surface-container-high/90">
+<th class="py-space-md px-space-lg font-headline-sm text-body-md text-on-surface w-1/3">Capabilities &amp; Features</th>
+<th class="py-space-md px-space-md font-headline-sm text-body-md text-on-surface w-1/5">Developer</th>
+<th class="py-space-md px-space-md font-headline-sm text-body-md text-primary w-1/5 bg-primary/5">Pro Fleet</th>
+<th class="py-space-md px-space-md font-headline-sm text-body-md text-on-surface w-1/5">Enterprise</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-highest">
+<!-- SECTION: CORE INGESTION -->
+<tr class="bg-surface-container">
+<td class="py-2.5 px-space-lg font-label-caps text-label-caps text-secondary uppercase tracking-widest font-bold" colspan="4">
+                1. Core Ingestion &amp; Fabric
+              </td>
+</tr>
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-space-sm px-space-lg font-body-md text-body-md text-on-surface">Daily Ingestion Ceiling</td>
+<td class="py-space-sm px-space-md font-code-sm text-code-sm text-on-surface-variant">500k Events/day</td>
+<td class="py-space-sm px-space-md font-code-sm text-code-sm text-primary font-semibold bg-primary/5">25M Events/mo ($0.15/M over)</td>
+<td class="py-space-sm px-space-md font-code-sm text-code-sm text-on-surface-variant">Custom (Billions/day)</td>
+</tr>
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-space-sm px-space-lg font-body-md text-body-md text-on-surface">OpenTelemetry (OTLP) gRPC &amp; HTTP</td>
+<td class="py-space-sm px-space-md text-tertiary"><span class="material-symbols-outlined text-base">check</span></td>
+<td class="py-space-sm px-space-md text-tertiary bg-primary/5"><span class="material-symbols-outlined text-base">check</span></td>
+<td class="py-space-sm px-space-md text-tertiary"><span class="material-symbols-outlined text-base">check</span></td>
+</tr>
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-space-sm px-space-lg font-body-md text-body-md text-on-surface">Zero-Drop Micro-Spike Buffer</td>
+<td class="py-space-sm px-space-md text-outline"><span class="material-symbols-outlined text-base">remove</span></td>
+<td class="py-space-sm px-space-md text-tertiary bg-primary/5"><span class="material-symbols-outlined text-base">check</span></td>
+<td class="py-space-sm px-space-md text-tertiary"><span class="material-symbols-outlined text-base">check</span></td>
+</tr>
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-space-sm px-space-lg font-body-md text-body-md text-on-surface">Data Retention (Full Span Fidelity)</td>
+<td class="py-space-sm px-space-md font-code-sm text-code-sm text-on-surface-variant">3 Days</td>
+<td class="py-space-sm px-space-md font-code-sm text-code-sm text-primary bg-primary/5">30 Days</td>
+<td class="py-space-sm px-space-md font-code-sm text-code-sm text-on-surface-variant">365 Days + Cold Tier</td>
+</tr>
+<!-- SECTION: TRACING & ANALYTICS -->
+<tr class="bg-surface-container">
+<td class="py-2.5 px-space-lg font-label-caps text-label-caps text-secondary uppercase tracking-widest font-bold" colspan="4">
+                2. Tracing, Metrics &amp; Intelligence
+              </td>
+</tr>
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-space-sm px-space-lg font-body-md text-body-md text-on-surface">Distributed Waterfall Traces</td>
+<td class="py-space-sm px-space-md text-tertiary"><span class="material-symbols-outlined text-base">check</span></td>
+<td class="py-space-sm px-space-md text-tertiary bg-primary/5"><span class="material-symbols-outlined text-base">check</span></td>
+<td class="py-space-sm px-space-md text-tertiary"><span class="material-symbols-outlined text-base">check</span></td>
+</tr>
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-space-sm px-space-lg font-body-md text-body-md text-on-surface">Automated Root-Cause Correlation</td>
+<td class="py-space-sm px-space-md text-outline"><span class="material-symbols-outlined text-base">remove</span></td>
+<td class="py-space-sm px-space-md text-tertiary bg-primary/5"><span class="material-symbols-outlined text-base">check</span></td>
+<td class="py-space-sm px-space-md text-tertiary"><span class="material-symbols-outlined text-base">check</span></td>
+</tr>
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-space-sm px-space-lg font-body-md text-body-md text-on-surface">Tail-Based Dynamic Sampling</td>
+<td class="py-space-sm px-space-md font-code-sm text-code-sm text-on-surface-variant">Static 10%</td>
+<td class="py-space-sm px-space-md font-code-sm text-code-sm text-primary bg-primary/5">Configurable Rules</td>
+<td class="py-space-sm px-space-md font-code-sm text-code-sm text-on-surface-variant">AI Latency Adaptive</td>
+</tr>
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-space-sm px-space-lg font-body-md text-body-md text-on-surface">PromQL &amp; ClickHouse Query Engine</td>
+<td class="py-space-sm px-space-md font-code-sm text-code-sm text-on-surface-variant">Standard API</td>
+<td class="py-space-sm px-space-md text-tertiary bg-primary/5"><span class="material-symbols-outlined text-base">check</span></td>
+<td class="py-space-sm px-space-md text-tertiary"><span class="material-symbols-outlined text-base">check</span></td>
+</tr>
+<!-- SECTION: SECURITY & COMPLIANCE -->
+<tr class="bg-surface-container">
+<td class="py-2.5 px-space-lg font-label-caps text-label-caps text-secondary uppercase tracking-widest font-bold" colspan="4">
+                3. Security, Control &amp; Compliance
+              </td>
+</tr>
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-space-sm px-space-lg font-body-md text-body-md text-on-surface">SAML 2.0 / Okta SSO &amp; SCIM</td>
+<td class="py-space-sm px-space-md text-outline"><span class="material-symbols-outlined text-base">remove</span></td>
+<td class="py-space-sm px-space-md text-tertiary bg-primary/5"><span class="material-symbols-outlined text-base">check</span></td>
+<td class="py-space-sm px-space-md text-tertiary"><span class="material-symbols-outlined text-base">check</span></td>
+</tr>
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-space-sm px-space-lg font-body-md text-body-md text-on-surface">Role-Based Access Control (RBAC)</td>
+<td class="py-space-sm px-space-md font-code-sm text-code-sm text-on-surface-variant">Admin / Member</td>
+<td class="py-space-sm px-space-md font-code-sm text-code-sm text-primary bg-primary/5">Custom Team Roles</td>
+<td class="py-space-sm px-space-md font-code-sm text-code-sm text-on-surface-variant">Fine-grained per-service</td>
+</tr>
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-space-sm px-space-lg font-body-md text-body-md text-on-surface">SOC2 Type II, HIPAA &amp; GDPR Verified</td>
+<td class="py-space-sm px-space-md text-outline"><span class="material-symbols-outlined text-base">remove</span></td>
+<td class="py-space-sm px-space-md text-tertiary bg-primary/5"><span class="material-symbols-outlined text-base">check</span></td>
+<td class="py-space-sm px-space-md text-tertiary"><span class="material-symbols-outlined text-base">check</span></td>
+</tr>
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-space-sm px-space-lg font-body-md text-body-md text-on-surface">Deployment Model</td>
+<td class="py-space-sm px-space-md font-code-sm text-code-sm text-on-surface-variant">Multi-Tenant Cloud</td>
+<td class="py-space-sm px-space-md font-code-sm text-code-sm text-primary bg-primary/5">Multi-Tenant Fast Cloud</td>
+<td class="py-space-sm px-space-md font-code-sm text-code-sm text-on-surface-variant">VPC Peering / On-Prem Kubernetes</td>
+</tr>
+<!-- SECTION: SUPPORT & SLAS -->
+<tr class="bg-surface-container">
+<td class="py-2.5 px-space-lg font-label-caps text-label-caps text-secondary uppercase tracking-widest font-bold" colspan="4">
+                4. Support &amp; Guarantees
+              </td>
+</tr>
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-space-sm px-space-lg font-body-md text-body-md text-on-surface">Uptime SLA Guarantee</td>
+<td class="py-space-sm px-space-md font-code-sm text-code-sm text-outline">Best Effort</td>
+<td class="py-space-sm px-space-md font-code-sm text-code-sm text-primary bg-primary/5">99.9% Uptime</td>
+<td class="py-space-sm px-space-md font-code-sm text-code-sm text-tertiary font-semibold">99.999% Guaranteed</td>
+</tr>
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-space-sm px-space-lg font-body-md text-body-md text-on-surface">Support Channel</td>
+<td class="py-space-sm px-space-md font-code-sm text-code-sm text-on-surface-variant">Community Hub</td>
+<td class="py-space-sm px-space-md font-code-sm text-code-sm text-primary bg-primary/5">Priority Email &amp; In-App</td>
+<td class="py-space-sm px-space-md font-code-sm text-code-sm text-on-surface-variant">Dedicated Slack Channel &amp; Architect</td>
+</tr>
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-space-sm px-space-lg font-body-md text-body-md text-on-surface">Action Call to Action</td>
+<td class="py-space-md px-space-md">
+<a class="inline-block px-3 py-1.5 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-body-sm text-body-sm transition-colors" href="#">Get Free Key</a>
+</td>
+<td class="py-space-md px-space-md bg-primary/5">
+<a class="inline-block px-4 py-1.5 rounded bg-primary text-on-primary font-body-sm text-body-sm shadow-md hover:bg-primary-fixed transition-colors" href="#">Start 14-Day Trial</a>
+</td>
+<td class="py-space-md px-space-md">
+<a class="inline-block px-3 py-1.5 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-body-sm text-body-sm transition-colors" href="#">Talk to SRE Lead</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- FAQ ACCORDION SECTION -->
+<section class="max-w-4xl mx-auto px-gutter py-space-xl relative z-10">
+<div class="text-center mb-space-xl">
+<span class="font-label-caps text-label-caps text-secondary uppercase tracking-widest">Knowledge Base</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mt-1 mb-space-xs">
+          Frequently Answered Inquiries
+        </h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Everything you need to know about Telemetry Hub billing telemetry pipelines.
+        </p>
+</div>
+<div class="space-y-space-md">
+<!-- Accordion Item 1 -->
+<div class="faq-item bg-surface-container-low rounded-lg p-space-md cursor-pointer transition-all duration-200">
+<div class="flex items-center justify-between">
+<h4 class="font-headline-sm text-headline-sm text-on-surface">How do you count events across logs and traces?</h4>
+<span class="faq-icon material-symbols-outlined text-outline transition-transform duration-200">expand_more</span>
+</div>
+<div class="faq-content hidden mt-space-sm font-body-md text-body-md text-on-surface-variant">
+            An event is defined as any single ingested telemetry span, log record, or synthetic ping payload sent through the OpenTelemetry Collector or Telemetry Hub agent daemon. Metrics counters sent in aggregates are batched and count as a single ingestion event per batch pulse, preventing bill bloat during traffic storms.
+          </div>
+</div>
+<!-- Accordion Item 2 -->
+<div class="faq-item bg-surface-container-low rounded-lg p-space-md cursor-pointer transition-all duration-200">
+<div class="flex items-center justify-between">
+<h4 class="font-headline-sm text-headline-sm text-on-surface">What happens if our clusters experience an unexpected traffic spike?</h4>
+<span class="faq-icon material-symbols-outlined text-outline transition-transform duration-200">expand_more</span>
+</div>
+<div class="faq-content hidden mt-space-sm font-body-md text-body-md text-on-surface-variant">
+            Telemetry Hub never hard-caps or drops your mission-critical spans by default. When you exceed your monthly quota on Pro, spans are buffered and billed at an ultra-low $0.15 per 1,000,000 events. You can optionally configure strict hardware drop-limits in your workspace dashboard to prevent unintended scale costs.
+          </div>
+</div>
+<!-- Accordion Item 3 -->
+<div class="faq-item bg-surface-container-low rounded-lg p-space-md cursor-pointer transition-all duration-200">
+<div class="flex items-center justify-between">
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Can we self-host Telemetry Hub in our private AWS/GCP VPC?</h4>
+<span class="faq-icon material-symbols-outlined text-outline transition-transform duration-200">expand_more</span>
+</div>
+<div class="faq-content hidden mt-space-sm font-body-md text-body-md text-on-surface-variant">
+            Yes. Enterprise customers can deploy Telemetry Hub via our verified Helm charts or Terraform modules directly into their isolated VPC, AWS EKS, GKE, or bare-metal environment. Telemetry data never leaves your boundary, ensuring strict compliance with defense, health, and financial security requirements.
+          </div>
+</div>
+<!-- Accordion Item 4 -->
+<div class="faq-item bg-surface-container-low rounded-lg p-space-md cursor-pointer transition-all duration-200">
+<div class="flex items-center justify-between">
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Do you natively support OpenTelemetry standard collectors?</h4>
+<span class="faq-icon material-symbols-outlined text-outline transition-transform duration-200">expand_more</span>
+</div>
+<div class="faq-content hidden mt-space-sm font-body-md text-body-md text-on-surface-variant">
+            100% native. Telemetry Hub uses pure OTLP v1 gRPC and HTTP endpoints. You do not need proprietary agent sidecars. Simply update your existing OpenTelemetry collector configuration with your ingestion auth token endpoint and traces will immediately stream into your cluster canvas.
+          </div>
+</div>
+</div>
+</section>
+<!-- TRUSTED BY PLATFORM TEAMS LOGO / PROOF STRIP -->
+<section class="max-w-7xl mx-auto px-gutter pt-space-lg pb-space-xl text-center relative z-10">
+<p class="font-label-caps text-label-caps text-outline uppercase tracking-widest mb-space-lg">
+        Telemetry Engine Backing Over 12,000 Microservices Across Modern Stacks
+      </p>
+<div class="flex flex-wrap items-center justify-center gap-space-xl opacity-60">
+<div class="flex items-center gap-2 font-code-lg text-code-lg text-on-surface">
+<span class="material-symbols-outlined text-primary">data_object</span>
+<span>HyperScale.io</span>
+</div>
+<div class="flex items-center gap-2 font-code-lg text-code-lg text-on-surface">
+<span class="material-symbols-outlined text-secondary">cloud_done</span>
+<span>KubernetesEdge</span>
+</div>
+<div class="flex items-center gap-2 font-code-lg text-code-lg text-on-surface">
+<span class="material-symbols-outlined text-tertiary">memory</span>
+<span>PulseRouting</span>
+</div>
+<div class="flex items-center gap-2 font-code-lg text-code-lg text-on-surface">
+<span class="material-symbols-outlined text-primary-container">dns</span>
+<span>VectorSync</span>
+</div>
+<div class="flex items-center gap-2 font-code-lg text-code-lg text-on-surface">
+<span class="material-symbols-outlined text-secondary-container">shield</span>
+<span>MeshArmor</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Interactive Logic Script -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Toggle Monthly / Annual billing
+      const monthlyBtn = document.getElementById('billing-monthly');
+      const annualBtn = document.getElementById('billing-annual');
+      const proPrice = document.getElementById('pro-price');
+      const proPeriod = document.getElementById('pro-period');
+      let isAnnual = true;
+
+      function updateBillingView() {
+        if (isAnnual) {
+          annualBtn.className = 'px-space-md py-space-xs rounded-full font-headline-sm text-body-md transition-all duration-200 bg-primary-container text-on-primary-container shadow-md flex items-center gap-2';
+          monthlyBtn.className = 'px-space-md py-space-xs rounded-full font-headline-sm text-body-md transition-all duration-200 text-on-surface-variant hover:text-on-surface';
+          proPrice.textContent = '$71';
+          proPeriod.textContent = 'Billed annually ($852/yr) • or $89 month-to-month';
+        } else {
+          monthlyBtn.className = 'px-space-md py-space-xs rounded-full font-headline-sm text-body-md transition-all duration-200 bg-primary-container text-on-primary-container shadow-md flex items-center gap-2';
+          annualBtn.className = 'px-space-md py-space-xs rounded-full font-headline-sm text-body-md transition-all duration-200 text-on-surface-variant hover:text-on-surface';
+          proPrice.textContent = '$89';
+          proPeriod.textContent = 'Billed month-to-month • Save 20% with annual';
+        }
+      }
+
+      monthlyBtn.addEventListener('click', () => {
+        isAnnual = false;
+        updateBillingView();
+      });
+
+      annualBtn.addEventListener('click', () => {
+        isAnnual = true;
+        updateBillingView();
+      });
+
+      // Interactive Cost Estimator Slider
+      const slider = document.getElementById('volume-slider');
+      const displayVal = document.getElementById('slider-display-val');
+      const monthlyEventsVal = document.getElementById('metric-monthly-events');
+      const hubPriceCalc = document.getElementById('hub-price-calc');
+      const legacyPriceCalc = document.getElementById('legacy-price-calc');
+      const annualSavingsCalc = document.getElementById('annual-savings-calc');
+      const hubBar = document.getElementById('hub-bar');
+
+      slider.addEventListener('input', (e) => {
+        const dailyEventsM = parseInt(e.target.value, 10);
+        displayVal.textContent = dailyEventsM;
+        
+        const monthlyTotalM = dailyEventsM * 30;
+        monthlyEventsVal.textContent = monthlyTotalM >= 1000 ? (monthlyTotalM / 1000).toFixed(1) + 'B' : monthlyTotalM + 'M';
+
+        // Calculation formulation
+        // Telemetry Hub: base $89 includes 25M, + $0.15/M for extra
+        let hubCost = 89;
+        if (monthlyTotalM > 25) {
+          hubCost += (monthlyTotalM - 25) * 0.15;
+        }
+        hubCost = Math.round(hubCost);
+
+        // Competitor legacy APM: ~$0.65/M with host overhead
+        const legacyCost = Math.round(monthlyTotalM * 0.64 + 180);
+        const annualSavings = Math.round((legacyCost - hubCost) * 12);
+
+        hubPriceCalc.textContent = '$' + hubCost.toLocaleString() + '/mo';
+        legacyPriceCalc.textContent = '$' + legacyCost.toLocaleString() + '/mo';
+        annualSavingsCalc.textContent = '+$' + annualSavings.toLocaleString() + '/yr';
+
+        const percentage = Math.min(Math.round((hubCost / legacyCost) * 100), 100);
+        hubBar.style.width = percentage + '%';
+      });
+
+      // FAQ Accordion Toggle Interaction
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach(item => {
+        item.addEventListener('click', () => {
+          const content = item.querySelector('.faq-content');
+          const icon = item.querySelector('.faq-icon');
+          const isHidden = content.classList.contains('hidden');
+
+          // Close all open items
+          faqItems.forEach(other => {
+            other.querySelector('.faq-content').classList.add('hidden');
+            other.querySelector('.faq-icon').textContent = 'expand_more';
+          });
+
+          // Open targeted item if it was closed
+          if (isHidden) {
+            content.classList.remove('hidden');
+            icon.textContent = 'expand_less';
+          }
+        });
+      });
+    });
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest text-on-surface-variant mt-margin"><div class="h-px w-full bg-gradient-to-r from-transparent via-primary-container/30 to-transparent"></div><div class="max-w-7xl mx-auto px-gutter py-space-xl"><div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-space-xl mb-space-xl"><div class="col-span-2 lg:col-span-1"><div class="flex items-center gap-space-sm mb-space-sm"><img alt="Telemetry Hub Logo" class="h-6 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBP73cDwUbUgVxMKIBKkx3llAV6TIzOr2cN8etSln3isXBr1-vcs2fwjTALY4mQZQoORoEGlJ5XChd58erV8DkTuhCrehUe7UR988co_k8v8Uvoa4N-eQIO5h4ZI1Yl2wwTJGaHXEOBfVv7NP1dJWbwQ_aviTxi1n_pGaOgk9jjKmmD9uj20zWnLVyLHCtCe6SZqkJkLz0oM-FEAWaQEezFE6xgvfvAHWf6bcLHExyN"/><span class="font-headline-sm text-headline-sm text-on-surface">Telemetry Hub</span></div><p class="font-body-sm text-body-sm text-outline mb-space-md max-w-xs">The low-latency observability fabric designed for mission-critical distributed systems and edge runtimes.</p><div class="inline-flex items-center gap-2 px-space-sm py-1 rounded-full bg-tertiary/10 font-label-caps text-label-caps text-tertiary"><span class="w-2 h-2 rounded-full bg-tertiary animate-ping"></span>All Systems Normal (99.99%)</div></div><div><div class="font-headline-sm text-headline-sm text-on-surface mb-space-md">Product</div><ul class="space-y-space-sm"><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">Metrics</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="features" href="#">Distributed Tracing</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="features" href="#">Edge Telemetry</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="features" href="#">Synthetic Probes</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="pricing" href="#">Pricing</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">Changelog</a></li></ul></div><div><div class="font-headline-sm text-headline-sm text-on-surface mb-space-md">Developers</div><ul class="space-y-space-sm"><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="documentation" href="#">API Docs</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="documentation" href="#">SDKs &amp; Libraries</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="documentation" href="#">CLI Toolchain</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">System Status</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">GitHub Core</a></li></ul></div><div><div class="font-headline-sm text-headline-sm text-on-surface mb-space-md">Company</div><ul class="space-y-space-sm"><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">About Us</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">Engineering Blog</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">Careers</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">Security &amp; Compliance</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">Privacy Policy</a></li></ul></div><div><div class="font-headline-sm text-headline-sm text-on-surface mb-space-md">Connect</div><ul class="space-y-space-sm"><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">Twitter / X</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">Discord Community</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">Slack Fleet</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">Status Feed</a></li></ul></div></div><div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md text-outline font-body-sm text-body-sm"><p>© 2025 Telemetry Hub Inc. All rights reserved.</p><div class="flex items-center gap-space-lg"><a class="hover:text-on-surface transition-colors" data-path="product" href="#">Terms of Service</a><a class="hover:text-on-surface transition-colors" data-path="product" href="#">Trust Center</a><a class="hover:text-on-surface transition-colors" data-path="product" href="#">SOC2 Report</a></div></div></div></footer></body></html>

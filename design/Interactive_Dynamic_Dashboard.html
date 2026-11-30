@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Real-Time Dynamic Dashboard</title>
+  <style>
+    :root {
+      --bg: #0B0F19;
+      --card-bg: rgba(22, 30, 49, 0.85);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-active-border: rgba(99, 102, 241, 0.4);
+      --text: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --accent: #6366F1;
+      --accent-glow: rgba(99, 102, 241, 0.25);
+      --green: #10B981;
+      --green-glow: rgba(16, 185, 129, 0.2);
+      --purple: #8B5CF6;
+      --amber: #F59E0B;
+      --red: #EF4444;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 90% 70%, rgba(139, 92, 246, 0.1) 0%, transparent 40%);
+      color: var(--text);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      padding-bottom: 24px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--purple));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px var(--accent-glow);
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .live-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--green);
+    }
+
+    .live-pulse {
+      width: 6px;
+      height: 6px;
+      background-color: var(--green);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--green);
+      animation: pulse 1.6s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    /* KPI Summary Row */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 14px;
+      backdrop-filter: blur(8px);
+    }
+
+    .kpi-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kpi-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #FFF;
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .kpi-delta {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--green);
+      display: flex;
+      align-items: center;
+    }
+
+    .kpi-delta.negative {
+      color: var(--red);
+    }
+
+    /* Search & Filter Toolbar */
+    .filter-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 16px;
+      backdrop-filter: blur(8px);
+    }
+
+    .search-box {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 10px 12px 10px 36px;
+      font-size: 0.85rem;
+      color: #FFF;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-glow);
+      background: rgba(15, 23, 42, 0.85);
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      stroke: var(--text-muted);
+      fill: none;
+      pointer-events: none;
+    }
+
+    .category-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+    }
+
+    .category-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .pill-btn.active {
+      background: var(--accent);
+      color: #FFF;
+      border-color: var(--accent);
+      box-shadow: 0 2px 8px var(--accent-glow);
+    }
+
+    .status-and-sort {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .status-filters {
+      display: flex;
+      gap: 6px;
+    }
+
+    .status-chip {
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .status-chip.active {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFF;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .sort-select {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 6px;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      padding: 4px 6px;
+      outline: none;
+    }
+
+    /* Micro Pure-CSS Chart Widget */
+    .chart-container {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .chart-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .chart-bars {
+      display: flex;
+      align-items: flex-end;
+      height: 70px;
+      gap: 6px;
+      padding-top: 10px;
+    }
+
+    .bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .bar-fill {
+      width: 100%;
+      border-radius: 4px 4px 0 0;
+      background: linear-gradient(180deg, var(--accent) 0%, rgba(99, 102, 241, 0.3) 100%);
+      transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      min-height: 4px;
+    }
+
+    .bar-label {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+    }
+
+    /* List View */
+    .list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+
+    .list-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: #FFF;
+    }
+
+    .list-count {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .data-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .item-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.25s ease;
+      animation: fadeIn 0.25s ease forwards;
+    }
+
+    .item-card:hover {
+      border-color: var(--card-active-border);
+      transform: translateY(-1px);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .item-icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+    }
+
+    .item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .item-name {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #FFF;
+    }
+
+    .item-meta {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .badge-status {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .badge-status.active { background: var(--green); box-shadow: 0 0 6px var(--green); }
+    .badge-status.pending { background: var(--amber); }
+    .badge-status.idle { background: #64748B; }
+
+    .item-right {
+      text-align: right;
+    }
+
+    .item-value {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #FFF;
+    }
+
+    .item-category-tag {
+      font-size: 0.65rem;
+      color: var(--accent);
+      background: rgba(99, 102, 241, 0.1);
+      padding: 2px 6px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-top: 3px;
+    }
+
+    .empty-state {
+      padding: 36px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 14px;
+      border: 1px dashed rgba(255, 255, 255, 0.1);
+    }
+
+    /* Simulation Control Footer */
+    .sim-bar {
+      margin-top: 18px;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .sim-toggle {
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid var(--accent);
+      color: #FFF;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Telemetry Hub</div>
+        </div>
+      </div>
+      <div class="live-status">
+        <div class="live-pulse"></div>
+        <span>LIVE FEED</span>
+      </div>
+    </header>
+
+    <!-- KPI Summary Row -->
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-label">
+          <span>Active Volume</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
+        </div>
+        <div class="kpi-value" id="kpi-volume">$142.8k</div>
+        <div class="kpi-delta" id="kpi-delta">+12.4% vs last hr</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">
+          <span>Filtered Nodes</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
+        </div>
+        <div class="kpi-value" id="kpi-nodes">8 / 8</div>
+        <div class="kpi-delta" style="color: var(--accent);">Realtime Synced</div>
+      </div>
+    </div>
+
+    <!-- Filter Control Center -->
+    <div class="filter-panel">
+      <!-- Search -->
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Filter by node name, tag, or id..." autocomplete="off">
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="category-pills" id="categoryGroup">
+        <button class="pill-btn active" data-cat="all">All Channels</button>
+        <button class="pill-btn" data-cat="Infrastructure">Cloud</button>
+        <button class="pill-btn" data-cat="Payments">Payments</button>
+        <button class="pill-btn" data-cat="Security">Security</button>
+        <button class="pill-btn" data-cat="Database">Storage</button>
+      </div>
+
+      <!-- Status & Sort Row -->
+      <div class="status-and-sort">
+        <div class="status-filters" id="statusGroup">
+          <button class="status-chip active" data-status="all">All</button>
+          <button class="status-chip" data-status="active">Online</button>
+          <button class="status-chip" data-status="pending">Syncing</button>
+          <button class="status-chip" data-status="idle">Idle</button>
+        </div>
+        <select class="sort-select" id="sortSelect">
+          <option value="value-desc">Highest Load</option>
+          <option value="value-asc">Lowest Load</option>
+          <option value="name-asc">Alphabetical</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Real-time CSS Bar Distribution Chart -->
+    <div class="chart-container">
+      <div class="chart-header">
+        <span class="chart-title">Load By Channel Distribution</span>
+        <span style="font-size: 0.7rem; color: var(--accent);" id="chartChannelCount">5 Groups</span>
+      </div>
+      <div class="chart-bars" id="chartBars">
+        <!-- Generated purely by vanilla JS -->
+      </div>
+    </div>
+
+    <!-- Data Node Stream -->
+    <div class="list-header">
+      <span class="list-title">Live Telemetry Items</span>
+      <span class="list-count" id="matchCount">Showing 8 records</span>
+    </div>
+
+    <div class="data-list" id="itemList">
+      <!-- Injected dynamically -->
+    </div>
+
+    <!-- Live Simulation Control -->
+    <div class="sim-bar">
+      <span>Auto-pulse traffic: <strong id="simStatus">Active (3s)</strong></span>
+      <button class="sim-toggle" id="toggleSimBtn">Pause Stream</button>
+    </div>
+  </div>
+
+  <script>
+    // In-memory dataset (Zero external libraries)
+    const dataset = [
+      { id: 'ND-101', name: 'AWS Cluster US-East', cat: 'Infrastructure', status: 'active', load: 84, value: 42900, icon: '⚡' },
+      { id: 'ND-102', name: 'Stripe Gateway V3', cat: 'Payments', status: 'active', load: 62, value: 58200, icon: '💳' },
+      { id: 'ND-103', name: 'OAuth SSO Vault', cat: 'Security', status: 'pending', load: 39, value: 14200, icon: '🛡️' },
+      { id: 'ND-104', name: 'Postgres Primary DB', cat: 'Database', status: 'active', load: 91, value: 31400, icon: '🗄️' },
+      { id: 'ND-105', name: 'EU Edge Worker', cat: 'Infrastructure', status: 'idle', load: 12, value: 6800, icon: '🌐' },
+      { id: 'ND-106', name: 'Crypto Clearing Node', cat: 'Payments', status: 'pending', load: 55, value: 24300, icon: '🪙' },
+      { id: 'ND-107', name: 'Threat Sentinel AI', cat: 'Security', status: 'active', load: 78, value: 18900, icon: '👁️' },
+      { id: 'ND-108', name: 'Redis Cache Layer', cat: 'Database', status: 'active', load: 44, value: 11200, icon: '📦' }
+    ];
+
+    // Filter & Sort State
+    const state = {
+      search: '',
+      category: 'all',
+      status: 'all',
+      sort: 'value-desc',
+      isSimulating: true
+    };
+
+    // DOM Elements
+    const searchInput = document.getElementById('searchInput');
+    const categoryGroup = document.getElementById('categoryGroup');
+    const statusGroup = document.getElementById('statusGroup');
+    const sortSelect = document.getElementById('sortSelect');
+    const itemList = document.getElementById('itemList');
+    const matchCount = document.getElementById('matchCount');
+    const chartBars = document.getElementById('chartBars');
+    const kpiVolume = document.getElementById('kpi-volume');
+    const kpiNodes = document.getElementById('kpi-nodes');
+    const toggleSimBtn = document.getElementById('toggleSimBtn');
+    const simStatus = document.getElementById('simStatus');
+
+    // Filtering & Sorting Logic
+    function getFilteredData() {
+      return dataset.filter(item => {
+        // Search filter
+        const query = state.search.toLowerCase().trim();
+        const matchesSearch = !query || 
+          item.name.toLowerCase().includes(query) ||
+          item.id.toLowerCase().includes(query) ||
+          item.cat.toLowerCase().includes(query);
+
+        // Category filter
+        const matchesCategory = state.category === 'all' || item.cat === state.category;
+
+        // Status filter
+        const matchesStatus = state.status === 'all' || item.status === state.status;
+
+        return matchesSearch && matchesCategory && matchesStatus;
+      }).sort((a, b) => {
+        if (state.sort === 'value-desc') return b.value - a.value;
+        if (state.sort === 'value-asc') return a.value - b.value;
+        if (state.sort === 'name-asc') return a.name.localeCompare(b.name);
+        return 0;
+      });
+    }
+
+    // Render Function
+    function render() {
+      const filtered = getFilteredData();
+
+      // Update KPI
+      const totalFilteredVal = filtered.reduce((acc, curr) => acc + curr.value, 0);
+      kpiVolume.textContent = '$' + (totalFilteredVal / 1000).toFixed(1) + 'k';
+      kpiNodes.textContent = `${filtered.length} / ${dataset.length}`;
+
+      // Update List Count
+      matchCount.textContent = `Showing ${filtered.length} of ${dataset.length}`;
+
+      // Render Items
+      if (filtered.length === 0) {
+        itemList.innerHTML = `
+          <div class="empty-state">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-bottom: 8px;">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <div>No matching telemetry nodes found.</div>
+            <div style="font-size: 0.7rem; margin-top: 4px; opacity: 0.7;">Try clearing filters or search query</div>
+          </div>
+        `;
+      } else {
+        itemList.innerHTML = filtered.map(item => `
+          <div class="item-card">
+            <div class="item-left">
+              <div class="item-icon-box">${item.icon}</div>
+              <div class="item-info">
+                <div class="item-name">${escapeHtml(item.name)}</div>
+                <div class="item-meta">
+                  <span class="badge-status ${item.status}"></span>
+                  <span>${item.id}</span>
+                  <span>•</span>
+                  <span>Load: ${item.load}%</span>
+                </div>
+              </div>
+            </div>
+            <div class="item-right">
+              <div class="item-value">$${(item.value).toLocaleString()}</div>
+              <span class="item-category-tag">${item.cat}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Render Dynamic Distribution Chart
+      renderChart(filtered);
+    }
+
+    function renderChart(filtered) {
+      // Calculate category aggregates from the filtered dataset
+      const categories = ['Infrastructure', 'Payments', 'Security', 'Database'];
+      const catTotals = categories.map(cat => {
+        const items = filtered.filter(i => i.cat === cat);
+        const sumVal = items.reduce((acc, cur) => acc + cur.value, 0);
+        return { name: cat, total: sumVal, count: items.length };
+      });
+
+      const maxVal = Math.max(...catTotals.map(c => c.total), 1);
+
+      chartBars.innerHTML = catTotals.map(cat => {
+        const heightPct = Math.max(8, Math.round((cat.total / maxVal) * 100));
+        const shortName = cat.name === 'Infrastructure' ? 'Cloud' : 
+                          cat.name === 'Payments' ? 'Pay' : 
+                          cat.name === 'Security' ? 'Sec' : 'Data';
+        return `
+          <div class="bar-col">
+            <div class="bar-fill" style="height: ${heightPct}%;" title="${cat.name}: $${cat.total.toLocaleString()}"></div>
+            <span class="bar-label">${shortName}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    // Event Listeners for Real-time Filtering
+    searchInput.addEventListener('input', (e) => {
+      state.search = e.target.value;
+      render();
+    });
+
+    categoryGroup.addEventListener('click', (e) => {
+      if (e.target.classList.contains('pill-btn')) {
+        document.querySelectorAll('#categoryGroup .pill-btn').forEach(btn => btn.classList.remove('active'));
+        e.target.classList.add('active');
+        state.category = e.target.getAttribute('data-cat');
+        render();
+      }
+    });
+
+    statusGroup.addEventListener('click', (e) => {
+      if (e.target.classList.contains('status-chip')) {
+        document.querySelectorAll('#statusGroup .status-chip').forEach(btn => btn.classList.remove('active'));
+        e.target.classList.add('active');
+        state.status = e.target.getAttribute('data-status');
+        render();
+      }
+    });
+
+    sortSelect.addEventListener('change', (e) => {
+      state.sort = e.target.value;
+      render();
+    });
+
+    // Real-Time Data Simulation Loop
+    let simInterval = setInterval(simulateTick, 3000);
+
+    function simulateTick() {
+      if (!state.isSimulating) return;
+
+      // Randomly update 1 or 2 nodes to simulate live traffic
+      const randIdx = Math.floor(Math.random() * dataset.length);
+      const deltaLoad = Math.floor(Math.random() * 15) - 7;
+      dataset[randIdx].load = Math.max(10, Math.min(99, dataset[randIdx].load + deltaLoad));
+      
+      const deltaVal = (Math.floor(Math.random() * 800) - 350);
+      dataset[randIdx].value = Math.max(2000, dataset[randIdx].value + deltaVal);
+
+      // Re-render reflecting live changes
+      render();
+    }
+
+    toggleSimBtn.addEventListener('click', () => {
+      state.isSimulating = !state.isSimulating;
+      if (state.isSimulating) {
+        toggleSimBtn.textContent = 'Pause Stream';
+        simStatus.textContent = 'Active (3s)';
+      } else {
+        toggleSimBtn.textContent = 'Resume Stream';
+        simStatus.textContent = 'Paused';
+      }
+    });
+
+    // Initial render
+    render();
+  </script>
+</body>
+</html>

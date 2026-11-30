@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>Telemetry Hub</title><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"surface":"#12131d","inverse-primary":"#6d3bd7","on-tertiary-fixed-variant":"#005236","surface-tint":"#d0bcff","primary-fixed":"#e9ddff","surface-container-lowest":"#0c0d17","on-secondary-container":"#00424e","inverse-on-surface":"#2f303b","on-surface":"#e2e1f0","tertiary-fixed-dim":"#4edea3","on-tertiary":"#003824","secondary-container":"#03b5d3","surface-container-highest":"#33343f","inverse-surface":"#e2e1f0","on-primary":"#3c0091","on-surface-variant":"#cbc3d7","outline-variant":"#494454","secondary-fixed":"#acedff","primary":"#d0bcff","on-secondary":"#003640","primary-container":"#a078ff","on-tertiary-fixed":"#002113","secondary":"#4cd7f6","secondary-fixed-dim":"#4cd7f6","primary-fixed-dim":"#d0bcff","surface-container-high":"#282934","on-primary-container":"#340080","on-secondary-fixed":"#001f26","background":"#12131d","on-background":"#e2e1f0","error":"#ffb4ab","surface-container-low":"#1a1b25","tertiary":"#4edea3","on-error":"#690005","surface-variant":"#33343f","on-primary-fixed":"#23005c","tertiary-fixed":"#6ffbbe","surface-dim":"#12131d","surface-bright":"#383844","outline":"#958ea0","surface-container":"#1e1f2a","on-primary-fixed-variant":"#5516be","on-tertiary-container":"#00311f","error-container":"#93000a","on-secondary-fixed-variant":"#004e5c","tertiary-container":"#00a572","on-error-container":"#ffdad6"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-xs":"0.25rem","space-sm":"0.5rem","gutter-mobile":"1rem","margin":"3rem","margin-mobile":"1.25rem","space-lg":"1.5rem","gutter":"1.5rem","space-xl":"2.5rem","space-md":"1rem"},"fontFamily":{"headline-lg":["Inter"],"display-hero-mobile":["Inter"],"body-md":["Inter"],"headline-sm":["Inter"],"headline-md":["Inter"],"label-caps":["JetBrains Mono"],"display-hero":["Inter"],"body-lg":["Inter"],"code-sm":["JetBrains Mono"],"code-lg":["JetBrains Mono"],"body-sm":["Inter"]},"fontSize":{"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"600"}],"display-hero-mobile":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"22px","letterSpacing":"0em","fontWeight":"400"}],"headline-sm":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-caps":["10px",{"lineHeight":"14px","letterSpacing":"0.08em","fontWeight":"600"}],"display-hero":["56px",{"lineHeight":"64px","letterSpacing":"-0.03em","fontWeight":"700"}],"body-lg":["16px",{"lineHeight":"26px","letterSpacing":"-0.005em","fontWeight":"400"}],"code-sm":["11px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"500"}],"code-lg":["14px",{"lineHeight":"22px","letterSpacing":"-0.01em","fontWeight":"500"}],"body-sm":["12px",{"lineHeight":"18px","letterSpacing":"0.01em","fontWeight":"400"}]}}}}</script></head><body class="bg-background font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="h-16 max-w-7xl mx-auto px-gutter flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md flex-shrink-0"><a class="flex items-center gap-space-sm group" data-path="product" href="#"><img alt="Telemetry Hub Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBP73cDwUbUgVxMKIBKkx3llAV6TIzOr2cN8etSln3isXBr1-vcs2fwjTALY4mQZQoORoEGlJ5XChd58erV8DkTuhCrehUe7UR988co_k8v8Uvoa4N-eQIO5h4ZI1Yl2wwTJGaHXEOBfVv7NP1dJWbwQ_aviTxi1n_pGaOgk9jjKmmD9uj20zWnLVyLHCtCe6SZqkJkLz0oM-FEAWaQEezFE6xgvfvAHWf6bcLHExyN"/><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight group-hover:text-primary transition-colors">Telemetry Hub</span></a><div class="hidden sm:inline-flex items-center gap-1.5 px-space-xs py-0.5 rounded-full bg-tertiary/10 text-tertiary font-label-caps text-label-caps"><span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>v2.4 LIVE</div></div><nav class="hidden lg:flex items-center gap-space-lg" data-active-classes="text-primary font-headline-sm"><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="product" href="#">Product</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="features" href="#">Features</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="live-demo" href="#">Live Demo</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="pricing" href="#">Pricing</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="documentation-quickstart" href="#">Documentation</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="customers" href="#">Customers</a></nav><div class="flex items-center gap-space-md flex-shrink-0"><a class="hidden sm:inline-block font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="sign-in" href="#">Sign in</a><a class="inline-flex items-center justify-center px-space-md py-space-xs rounded bg-gradient-to-r from-inverse-primary via-primary-container to-primary text-on-primary font-body-sm text-body-sm shadow-[0_0_16px_rgba(160,120,255,0.35)] hover:shadow-[0_0_24px_rgba(208,188,255,0.6)] transition-all" data-path="trial" href="#">Start Free Trial</a><div class="flex items-center gap-space-xs pl-space-xs"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-outline-variant/30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7B9DT44DZmhlu43YFoJDmPBi18tzbS8ibhwKn5z8kY6DVvw1JC4WVdbrKXaqPU1D32HjrMHYT-9ewF7b6A8O2_57YmbP1kRMo8O1SE4MDNAHImyrk0jJorbBcEfvpVBG7ewJPk9M8ZsoXY_rEwNoGE1X4CDaq_2f2gscK9DXS-apX78lnOP51SPLazG-uTINnRoS-9A3cZYg4plx8qUk3C9iBnkOE8D6ZoDR22CA"/></div></div></div></header><main class="w-full pt-16 bg-background relative min-h-screen"><div class="flex flex-col w-full">
+<!-- Top Ambient Glow & Command Bar Canvas -->
+<section class="relative w-full overflow-hidden bg-surface-container-lowest pb-space-lg">
+<div class="absolute -top-32 left-1/4 w-[600px] h-[350px] bg-primary/10 rounded-full blur-[120px] pointer-events-none"></div>
+<div class="absolute -top-24 right-1/4 w-[500px] h-[300px] bg-secondary/10 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-gutter pt-space-lg relative z-10">
+<!-- Breadcrumbs & System Tag -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm mb-space-md">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-caps text-label-caps text-primary tracking-widest uppercase">DOCS &amp; INTEGRATION GUIDE // V2.4</span>
+<span class="text-outline-variant font-code-sm text-code-sm">/</span>
+<span class="text-on-surface-variant font-code-sm text-code-sm">Quickstart</span>
+<span class="text-outline-variant font-code-sm text-code-sm">/</span>
+<span class="text-secondary font-code-sm text-code-sm">Telemetry Ingestion Engine</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="flex items-center gap-1.5 px-2 py-1 rounded bg-tertiary-container/20 text-tertiary font-label-caps text-label-caps">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+            INGEST PROTOCOL: OTLP 1.3 / gRPC ACTIVE
+          </div>
+<span class="hidden sm:inline text-outline font-code-sm text-code-sm">REV: 0x9f18e2c</span>
+</div>
+</div>
+<!-- Main Headline & Subtitle -->
+<div class="max-w-4xl mb-space-lg">
+<h1 class="font-display-hero text-display-hero text-on-surface tracking-tight mb-space-sm">
+          Quickstart &amp; Developer Documentation
+        </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+          Stream distributed traces, ultra-high-cardinality metrics, and zero-overhead eBPF kernel events to your Telemetry Hub cloud cluster in under 3 minutes. Built natively on OpenTelemetry and ClickHouse-backed analytics.
+        </p>
+</div>
+<!-- Interactive Global Search Filter Box -->
+<div class="w-full max-w-3xl bg-surface-container-low rounded-xl p-space-sm shadow-2xl backdrop-blur-md">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-outline absolute left-3 pointer-events-none">search</span>
+<input class="w-full bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-md text-body-md pl-10 pr-24 py-2.5 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary transition-all" id="docsSearchInput" placeholder="Search documentation, SDK reference, error codes, CLI syntax... ⌘K" type="text"/>
+<div class="absolute right-3 flex items-center gap-1 bg-surface-container px-2 py-1 rounded font-code-sm text-code-sm text-on-surface-variant pointer-events-none">
+<span>⌘</span><span>K</span>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-2 mt-space-sm pt-2">
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-wider">Fast Jumps:</span>
+<button class="px-2 py-1 rounded bg-surface font-code-sm text-code-sm text-secondary hover:bg-surface-container hover:text-primary transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">hub</span> OTel Collector Daemon
+          </button>
+<button class="px-2 py-1 rounded bg-surface font-code-sm text-code-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">terminal</span> Helm Chart Values
+          </button>
+<button class="px-2 py-1 rounded bg-surface font-code-sm text-code-sm text-tertiary hover:bg-surface-container transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">memory</span> eBPF Profiler v2
+          </button>
+<button class="px-2 py-1 rounded bg-surface font-code-sm text-code-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">data_object</span> PromQL Mapping
+          </button>
+</div>
+</div>
+</div>
+</section>
+<!-- 3-Column Workstation Layout Grid -->
+<div class="w-full max-w-7xl mx-auto px-gutter py-space-xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- LEFT SIDEBAR: Navigational Tree -->
+<aside class="hidden lg:block lg:col-span-3">
+<div class="sticky top-24 bg-surface-container-low rounded-xl p-space-md shadow-lg max-h-[calc(100vh-7rem)] overflow-y-auto space-y-space-md">
+<!-- Cluster Status Mini-widget -->
+<div class="bg-surface-container-lowest p-space-sm rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-label-caps text-label-caps text-on-surface">CLUSTER US-EAST</span>
+</div>
+<span class="font-code-sm text-code-sm text-secondary">0.9ms RTT</span>
+</div>
+<!-- Section: Getting Started -->
+<div>
+<div class="font-label-caps text-label-caps text-outline uppercase tracking-wider mb-2 flex items-center justify-between">
+<span>Getting Started</span>
+<span class="material-symbols-outlined text-xs text-outline">expand_more</span>
+</div>
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container text-primary font-body-sm text-body-sm font-medium" href="#quickstart">
+<span class="material-symbols-outlined text-sm text-primary">bolt</span> Quickstart Setup
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-body-sm text-body-sm" href="#architecture">
+<span class="material-symbols-outlined text-sm text-outline">account_tree</span> Ingestion Topology
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-body-sm text-body-sm" href="#ebpf">
+<span class="material-symbols-outlined text-sm text-outline">memory</span> eBPF Zero-Code Agents
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-body-sm text-body-sm" href="#benchmarks">
+<span class="material-symbols-outlined text-sm text-outline">speed</span> Latency &amp; Memory Specs
+                </a>
+</li>
+</ul>
+</div>
+<!-- Section: SDKs & Language runtimes -->
+<div>
+<div class="font-label-caps text-label-caps text-outline uppercase tracking-wider mb-2 flex items-center justify-between">
+<span>SDKs &amp; Instrumentation</span>
+<span class="material-symbols-outlined text-xs text-outline">expand_more</span>
+</div>
+<ul class="space-y-1">
+<li>
+<button class="w-full text-left flex items-center justify-between px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-body-sm text-body-sm">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-secondary">code_blocks</span> Go / Golang OTel
+                  </span>
+<span class="font-code-sm text-code-sm text-outline">v1.28</span>
+</button>
+</li>
+<li>
+<button class="w-full text-left flex items-center justify-between px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-body-sm text-body-sm">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-primary">javascript</span> Node.js &amp; TypeScript
+                  </span>
+<span class="font-code-sm text-code-sm text-outline">v2.1</span>
+</button>
+</li>
+<li>
+<button class="w-full text-left flex items-center justify-between px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-body-sm text-body-sm">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-tertiary">code</span> Python &amp; FastAPI
+                  </span>
+<span class="font-code-sm text-code-sm text-outline">v3.4</span>
+</button>
+</li>
+<li>
+<button class="w-full text-left flex items-center justify-between px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-body-sm text-body-sm">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-outline">terminal</span> Rust Async Actix
+                  </span>
+<span class="font-code-sm text-code-sm text-outline">v0.9</span>
+</button>
+</li>
+<li>
+<button class="w-full text-left flex items-center justify-between px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-body-sm text-body-sm">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-outline">coffee</span> Java &amp; Spring Boot
+                  </span>
+<span class="font-code-sm text-code-sm text-outline">v4.0</span>
+</button>
+</li>
+</ul>
+</div>
+<!-- Section: Infrastructure -->
+<div>
+<div class="font-label-caps text-label-caps text-outline uppercase tracking-wider mb-2 flex items-center justify-between">
+<span>Platform &amp; Infra</span>
+<span class="material-symbols-outlined text-xs text-outline">expand_more</span>
+</div>
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-body-sm text-body-sm" href="#k8s">
+<span class="material-symbols-outlined text-sm text-outline">dns</span> Kubernetes DaemonSet
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-body-sm text-body-sm" href="#docker">
+<span class="material-symbols-outlined text-sm text-outline">view_in_ar</span> Docker Swarm &amp; Compose
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-body-sm text-body-sm" href="#serverless">
+<span class="material-symbols-outlined text-sm text-outline">cloud_sync</span> AWS ECS &amp; Lambda Extensions
+                </a>
+</li>
+</ul>
+</div>
+<!-- Section: Protocols & APIs -->
+<div>
+<div class="font-label-caps text-label-caps text-outline uppercase tracking-wider mb-2 flex items-center justify-between">
+<span>Ingestion Protocols</span>
+<span class="material-symbols-outlined text-xs text-outline">expand_more</span>
+</div>
+<ul class="space-y-1">
+<li>
+<a class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-body-sm text-body-sm" href="#api">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-secondary">api</span> OTLP gRPC v1
+                  </span>
+<span class="px-1.5 py-0.5 rounded bg-secondary-container/20 text-secondary font-code-sm text-[10px]">4317</span>
+</a>
+</li>
+<li>
+<a class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-body-sm text-body-sm" href="#api">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-outline">http</span> OTLP HTTP/JSON
+                  </span>
+<span class="px-1.5 py-0.5 rounded bg-surface font-code-sm text-[10px] text-outline">4318</span>
+</a>
+</li>
+<li>
+<a class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-body-sm text-body-sm" href="#api">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-tertiary">query_stats</span> PromQL Engine
+                  </span>
+<span class="px-1.5 py-0.5 rounded bg-tertiary/10 text-tertiary font-code-sm text-[10px]">9090</span>
+</a>
+</li>
+</ul>
+</div>
+<!-- Docs Version Footer Note -->
+<div class="pt-space-sm bg-surface-container-lowest/50 rounded-lg p-space-sm text-center">
+<span class="font-code-sm text-code-sm text-outline">Client Libs Compat Matrix: OpenTelemetry Spec 1.34.0 Compliance</span>
+</div>
+</div>
+</aside>
+<!-- CENTER: Interactive Quickstart & Documentation Core -->
+<main class="col-span-1 lg:col-span-6 space-y-space-xl">
+<!-- STEP 1: Ingestion Authentication Credentials -->
+<section class="bg-surface-container-low rounded-xl p-space-lg shadow-xl relative overflow-hidden" id="step1-auth">
+<div class="flex items-start justify-between gap-space-md mb-space-md">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="flex items-center justify-center w-6 h-6 rounded-full bg-primary font-label-caps text-label-caps text-on-primary">1</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Provision Ingestion Key</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Every payload shipped to the Telemetry Hub endpoint requires a signed authorization token scoped to your target organization and environment.
+              </p>
+</div>
+<span class="px-2 py-1 rounded bg-secondary/10 text-secondary font-label-caps text-label-caps whitespace-nowrap">SCOPED: PROD-NORTH</span>
+</div>
+<!-- Key Card -->
+<div class="bg-surface-container-lowest p-space-md rounded-lg space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-wider">Telemetry Secret Token</span>
+<button class="text-primary hover:text-primary-fixed transition-colors font-code-sm text-code-sm flex items-center gap-1" id="regenerateKeyBtn">
+<span class="material-symbols-outlined text-sm">refresh</span> Rotate Nonce
+              </button>
+</div>
+<div class="flex items-center justify-between gap-space-sm bg-surface-container p-space-sm rounded font-code-sm text-code-sm text-on-surface">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-tertiary text-base">key</span>
+<span class="truncate font-code-sm text-secondary" id="apiKeyDisplay">th_live_98a72be0c92bf55041a9bc38e920d3f2025</span>
+</div>
+<button class="flex-shrink-0 px-2 py-1 bg-surface-container-high hover:bg-primary hover:text-on-primary rounded text-on-surface-variant transition-colors flex items-center gap-1 font-label-caps text-label-caps" id="copyKeyBtn">
+<span class="material-symbols-outlined text-xs">content_copy</span>
+<span id="copyKeyLabel">COPY</span>
+</button>
+</div>
+<div class="flex items-center justify-between text-outline font-code-sm text-code-sm pt-1">
+<span>Header: <code class="text-on-surface-variant font-code-sm">Authorization: Bearer &lt;TOKEN&gt;</code></span>
+<span>Expires: in 89 days</span>
+</div>
+</div>
+<!-- Curl Quick Test -->
+<div class="mt-space-md">
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-wider block mb-1">Live Endpoint Connectivity Probe</span>
+<div class="bg-surface-container-lowest p-space-sm rounded font-code-sm text-code-sm text-on-surface relative group">
+<code class="text-on-surface-variant block overflow-x-auto whitespace-nowrap pb-1">
+                curl -X POST https://otlp.telemetryhub.internal/v1/health \<br/>
+                  -H "Authorization: Bearer <span class="text-secondary">th_live_98a72be0c92b...</span>"
+              </code>
+</div>
+</div>
+</section>
+<!-- STEP 2: Multi-Stack Interactive Code Orchestrator -->
+<section class="bg-surface-container-low rounded-xl p-space-lg shadow-xl" id="step2-install">
+<div class="mb-space-md">
+<div class="flex items-center gap-2 mb-1">
+<span class="flex items-center justify-center w-6 h-6 rounded-full bg-primary font-label-caps text-label-caps text-on-primary">2</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Deploy Collector or SDK</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Telemetry Hub provides direct compatibility with OpenTelemetry (OTel) collectors, native language runtimes, and low-latency eBPF daemonsets. Select your stack below to view the turnkey deployment manifest.
+            </p>
+</div>
+<!-- Interactive Language / Tooling Selector Tabs -->
+<div class="flex items-center gap-1 bg-surface-container-lowest p-1 rounded-lg mb-space-md overflow-x-auto">
+<button class="install-tab-btn px-3 py-1.5 rounded font-code-sm text-code-sm bg-primary text-on-primary transition-all flex items-center gap-1.5 whitespace-nowrap" data-target="tab-k8s">
+<span class="material-symbols-outlined text-sm">dns</span> Kubernetes (Helm)
+            </button>
+<button class="install-tab-btn px-3 py-1.5 rounded font-code-sm text-code-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all flex items-center gap-1.5 whitespace-nowrap" data-target="tab-go">
+<span class="material-symbols-outlined text-sm">code_blocks</span> Go / OTel
+            </button>
+<button class="install-tab-btn px-3 py-1.5 rounded font-code-sm text-code-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all flex items-center gap-1.5 whitespace-nowrap" data-target="tab-node">
+<span class="material-symbols-outlined text-sm">javascript</span> Node.js
+            </button>
+<button class="install-tab-btn px-3 py-1.5 rounded font-code-sm text-code-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all flex items-center gap-1.5 whitespace-nowrap" data-target="tab-python">
+<span class="material-symbols-outlined text-sm">code</span> Python FastAPI
+            </button>
+<button class="install-tab-btn px-3 py-1.5 rounded font-code-sm text-code-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all flex items-center gap-1.5 whitespace-nowrap" data-target="tab-docker">
+<span class="material-symbols-outlined text-sm">view_in_ar</span> Docker Compose
+            </button>
+</div>
+<!-- Code Snippet Area -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md relative overflow-hidden font-code-sm text-code-sm">
+<!-- Code Tab: Kubernetes Helm -->
+<div class="install-code-content block" id="tab-k8s">
+<div class="flex items-center justify-between mb-2 pb-2 text-outline">
+<span class="text-on-surface-variant">values.yaml &amp; helm install telemetryhub/agent</span>
+<button class="copy-snippet-btn text-primary hover:text-primary-fixed transition-colors font-code-sm text-code-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">content_copy</span> Copy Helm Specs
+                </button>
+</div>
+<pre class="text-on-surface overflow-x-auto leading-relaxed"><code><span class="text-outline"># 1. Add Telemetry Hub Helm repository</span>
+helm repo add telemetryhub https://charts.telemetryhub.internal
+helm repo update
+
+<span class="text-outline"># 2. Deploy daemonset with eBPF and OTLP forwarder</span>
+helm install telemetry-agent telemetryhub/cluster-agent \
+  --namespace telemetry-system --create-namespace \
+  --set global.clusterName="production-us-east-1" \
+  --set global.apiKey="<span class="text-secondary">th_live_98a72be0c92bf55041a9bc38e920d3f2025</span>" \
+  --set otlp.endpoint="otlp.telemetryhub.internal:4317" \
+  --set otlp.protocol="grpc" \
+  --set ebpf.enabled=true \
+  --set ebpf.captureHttpPayloads=true \
+  --set metrics.scrapeKubelet=true</code></pre>
+</div>
+<!-- Code Tab: Go OTel -->
+<div class="install-code-content hidden" id="tab-go">
+<div class="flex items-center justify-between mb-2 pb-2 text-outline">
+<span class="text-on-surface-variant">telemetry/init.go (OpenTelemetry SDK Setup)</span>
+<button class="copy-snippet-btn text-primary hover:text-primary-fixed transition-colors font-code-sm text-code-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">content_copy</span> Copy Go snippet
+                </button>
+</div>
+<pre class="text-on-surface overflow-x-auto leading-relaxed"><code><span class="text-primary font-semibold">package</span> main
+
+<span class="text-primary font-semibold">import</span> (
+    <span class="text-tertiary">"context"</span>
+    <span class="text-tertiary">"go.opentelemetry.io/otel"</span>
+    <span class="text-tertiary">"go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc"</span>
+    <span class="text-tertiary">"go.opentelemetry.io/otel/sdk/trace"</span>
+    <span class="text-tertiary">"google.golang.org/grpc/credentials/insecure"</span>
+)
+
+<span class="text-primary font-semibold">func</span> <span class="text-secondary">InitTelemetry</span>(ctx context.Context) (*trace.TracerProvider, error) {
+    exporter, err := otlptracegrpc.New(ctx,
+        otlptracegrpc.WithEndpoint(<span class="text-tertiary">"otlp.telemetryhub.internal:4317"</span>),
+        otlptracegrpc.WithTLSCredentials(insecure.NewCredentials()),
+        otlptracegrpc.WithHeaders(map[string]string{
+            <span class="text-tertiary">"x-th-key"</span>: <span class="text-secondary">"th_live_98a72be0c92bf55041a9bc38e920d3f2025"</span>,
+        }),
+    )
+    <span class="text-primary font-semibold">if</span> err != nil {
+        <span class="text-primary font-semibold">return</span> nil, err
+    }
+    tp := trace.NewTracerProvider(trace.WithBatcher(exporter))
+    otel.SetTracerProvider(tp)
+    <span class="text-primary font-semibold">return</span> tp, nil
+}</code></pre>
+</div>
+<!-- Code Tab: Node.js -->
+<div class="install-code-content hidden" id="tab-node">
+<div class="flex items-center justify-between mb-2 pb-2 text-outline">
+<span class="text-on-surface-variant">instrumentation.ts</span>
+<button class="copy-snippet-btn text-primary hover:text-primary-fixed transition-colors font-code-sm text-code-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">content_copy</span> Copy TS snippet
+                </button>
+</div>
+<pre class="text-on-surface overflow-x-auto leading-relaxed"><code><span class="text-primary font-semibold">import</span> { NodeSDK } <span class="text-primary font-semibold">from</span> <span class="text-tertiary">'@opentelemetry/sdk-node'</span>;
+<span class="text-primary font-semibold">import</span> { OTLPTraceExporter } <span class="text-primary font-semibold">from</span> <span class="text-tertiary">'@opentelemetry/exporter-trace-otlp-grpc'</span>;
+<span class="text-primary font-semibold">import</span> { Metadata } <span class="text-primary font-semibold">from</span> <span class="text-tertiary">'@grpc/grpc-js'</span>;
+
+<span class="text-primary font-semibold">const</span> metadata = <span class="text-primary font-semibold">new</span> Metadata();
+metadata.set(<span class="text-tertiary">'x-th-key'</span>, <span class="text-secondary">'th_live_98a72be0c92bf55041a9bc38e920d3f2025'</span>);
+
+<span class="text-primary font-semibold">const</span> sdk = <span class="text-primary font-semibold">new</span> NodeSDK({
+  traceExporter: <span class="text-primary font-semibold">new</span> OTLPTraceExporter({
+    url: <span class="text-tertiary">'otlp.telemetryhub.internal:4317'</span>,
+    metadata,
+  }),
+  serviceName: <span class="text-tertiary">'payment-gateway-service'</span>,
+});
+
+sdk.start();</code></pre>
+</div>
+<!-- Code Tab: Python -->
+<div class="install-code-content hidden" id="tab-python">
+<div class="flex items-center justify-between mb-2 pb-2 text-outline">
+<span class="text-on-surface-variant">main.py (FastAPI Instrumentation)</span>
+<button class="copy-snippet-btn text-primary hover:text-primary-fixed transition-colors font-code-sm text-code-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">content_copy</span> Copy Python snippet
+                </button>
+</div>
+<pre class="text-on-surface overflow-x-auto leading-relaxed"><code><span class="text-primary font-semibold">from</span> fastapi <span class="text-primary font-semibold">import</span> FastAPI
+<span class="text-primary font-semibold">from</span> opentelemetry <span class="text-primary font-semibold">import</span> trace
+<span class="text-primary font-semibold">from</span> opentelemetry.exporter.otlp.proto.grpc.trace_exporter <span class="text-primary font-semibold">import</span> OTLPSpanExporter
+<span class="text-primary font-semibold">from</span> opentelemetry.sdk.trace <span class="text-primary font-semibold">import</span> TracerProvider
+<span class="text-primary font-semibold">from</span> opentelemetry.sdk.trace.export <span class="text-primary font-semibold">import</span> BatchSpanProcessor
+<span class="text-primary font-semibold">from</span> opentelemetry.instrumentation.fastapi <span class="text-primary font-semibold">import</span> FastAPIInstrumentor
+
+provider = TracerProvider()
+processor = BatchSpanProcessor(OTLPSpanExporter(
+    endpoint=<span class="text-tertiary">"otlp.telemetryhub.internal:4317"</span>,
+    headers=((<span class="text-tertiary">"x-th-key"</span>, <span class="text-secondary">"th_live_98a72be0c92bf55041a9bc38e920d3f2025"</span>),)
+))
+provider.add_span_processor(processor)
+trace.set_tracer_provider(provider)
+
+app = FastAPI()
+FastAPIInstrumentor.instrument_app(app)</code></pre>
+</div>
+<!-- Code Tab: Docker Compose -->
+<div class="install-code-content hidden" id="tab-docker">
+<div class="flex items-center justify-between mb-2 pb-2 text-outline">
+<span class="text-on-surface-variant">docker-compose.telemetry.yml</span>
+<button class="copy-snippet-btn text-primary hover:text-primary-fixed transition-colors font-code-sm text-code-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">content_copy</span> Copy YAML
+                </button>
+</div>
+<pre class="text-on-surface overflow-x-auto leading-relaxed"><code><span class="text-secondary font-semibold">services</span>:
+  <span class="text-primary font-semibold">telemetry-forwarder</span>:
+    <span class="text-on-surface-variant">image</span>: public.ecr.aws/telemetryhub/forwarder:v2.4
+    <span class="text-on-surface-variant">environment</span>:
+      - TH_ENDPOINT=otlp.telemetryhub.internal:4317
+      - TH_API_KEY=<span class="text-secondary">th_live_98a72be0c92bf55041a9bc38e920d3f2025</span>
+      - INGEST_BATCH_MAX_SIZE=8192
+    <span class="text-on-surface-variant">ports</span>:
+      - <span class="text-tertiary">"4317:4317"</span>   <span class="text-outline"># OTLP gRPC</span>
+      - <span class="text-tertiary">"4318:4318"</span>   <span class="text-outline"># OTLP HTTP</span>
+    <span class="text-on-surface-variant">restart</span>: unless-stopped</code></pre>
+</div>
+</div>
+</section>
+<!-- STEP 3: Real-Time Stream Verification Simulation Box -->
+<section class="bg-surface-container-low rounded-xl p-space-lg shadow-xl" id="step3-verify">
+<div class="flex items-start justify-between gap-space-md mb-space-md">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="flex items-center justify-center w-6 h-6 rounded-full bg-primary font-label-caps text-label-caps text-on-primary">3</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Verify Telemetry Stream</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Confirm your collector or application establishes an authenticated gRPC session and transmits traces to the ingest ring.
+              </p>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-2.5 py-1 bg-surface-container text-on-surface font-code-sm text-code-sm rounded hover:bg-surface transition-colors flex items-center gap-1" id="restartSimBtn">
+<span class="material-symbols-outlined text-sm">restart_alt</span> Restart Probe
+              </button>
+</div>
+</div>
+<!-- Console Terminal Screen -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md shadow-inner space-y-2 font-code-sm text-code-sm">
+<div class="flex items-center justify-between pb-2 text-outline">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-error"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+<span class="ml-2 text-on-surface-variant">Stream Monitor: otlp://production-us-east-1</span>
+</div>
+<span class="text-tertiary flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-ping"></span> LISTENING
+              </span>
+</div>
+<!-- Terminal Output Buffer -->
+<div class="space-y-1.5 h-44 overflow-y-auto pr-1" id="terminalStreamOutput">
+<div class="text-outline font-code-sm">[00:00:01] <span class="text-on-surface-variant">[CLIENT]</span> Initiating handshake over HTTP/2 gRPC with TLS v1.3...</div>
+<div class="text-outline font-code-sm">[00:00:02] <span class="text-tertiary">[AUTH_OK]</span> Secret token validated. Tenant ID: org_tier_0918. Quota: 50,000 evt/s</div>
+<div class="text-outline font-code-sm">[00:00:02] <span class="text-secondary">[CONNECTED]</span> Connected to edge gateway node th-gateway-us-east-1c (IP: 10.244.12.89)</div>
+<div class="text-outline font-code-sm">[00:00:03] <span class="text-tertiary">[SPAN_ACK]</span> Batch #10982 (42 spans) received. Latency: 1.14ms. Storage: Iceberg written</div>
+<div class="text-outline font-code-sm">[00:00:04] <span class="text-on-surface">[METRIC]</span> eBPF probe captured 2,100 socket TCP state changes (syscalls zero-overhead)</div>
+<div class="text-outline font-code-sm">[00:00:05] <span class="text-tertiary">[SPAN_ACK]</span> Batch #10983 (88 spans) received. Latency: 0.98ms. ClickHouse commit OK</div>
+</div>
+<!-- Ingestion Health Metres -->
+<div class="pt-space-sm grid grid-cols-3 gap-space-sm text-center">
+<div class="bg-surface-container p-2 rounded">
+<span class="block font-label-caps text-label-caps text-outline">INGEST LATENCY</span>
+<span class="font-code-lg text-code-lg text-tertiary">0.82 ms</span>
+</div>
+<div class="bg-surface-container p-2 rounded">
+<span class="block font-label-caps text-label-caps text-outline">PACKET LOSS</span>
+<span class="font-code-lg text-code-lg text-secondary">0.000%</span>
+</div>
+<div class="bg-surface-container p-2 rounded">
+<span class="block font-label-caps text-label-caps text-outline">SAMPLING RATE</span>
+<span class="font-code-lg text-code-lg text-primary">100% Adaptive</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Core Architectural Blueprint Card -->
+<section class="bg-surface-container-low rounded-xl p-space-lg shadow-xl" id="architecture">
+<div class="mb-space-md">
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-widest block mb-1">ZERO-COPY ARCHITECTURE</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-space-xs">eBPF to ClickHouse Analytics Fabric</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Telemetry Hub bypasses traditional userland hooks via Linux kernel eBPF probes. Data streams directly through our high-speed ingestion pipeline without generating GC pauses or performance tax.
+            </p>
+</div>
+<!-- Interactive Topology SVG Diagram -->
+<div class="bg-surface-container-lowest p-space-md rounded-lg relative overflow-hidden">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md relative z-10">
+<!-- Diagram Column 1 -->
+<div class="bg-surface-container p-space-md rounded-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-caps text-label-caps text-secondary uppercase">SOURCE RUNTIME</span>
+<span class="material-symbols-outlined text-secondary text-base">memory</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">eBPF Probe</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">
+                    Attaches to kprobes and tracepoints in Linux kernel space. Zero byte modifications to user code.
+                  </p>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded text-outline font-code-sm text-code-sm">
+                  Overhead: &lt; 0.4% CPU
+                </div>
+</div>
+<!-- Diagram Column 2 -->
+<div class="bg-surface-container p-space-md rounded-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-caps text-label-caps text-primary uppercase">INGESTION PIPELINE</span>
+<span class="material-symbols-outlined text-primary text-base">cyclone</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">OTLP Router</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">
+                    Native gRPC multiplexer. Performs inline schema validation, PII redaction, and adaptive tail-sampling.
+                  </p>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded text-outline font-code-sm text-code-sm">
+                  Throughput: 1.2M spans/s
+                </div>
+</div>
+<!-- Diagram Column 3 -->
+<div class="bg-surface-container p-space-md rounded-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-caps text-label-caps text-tertiary uppercase">STORAGE FABRIC</span>
+<span class="material-symbols-outlined text-tertiary text-base">database</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">ClickHouse &amp; S3</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">
+                    High-cardinality columnar database backed by Apache Iceberg data lakes for infinite retention queries.
+                  </p>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded text-outline font-code-sm text-code-sm">
+                  Query Latency: 12ms p95
+                </div>
+</div>
+</div>
+<!-- Flow Indicators -->
+<div class="mt-space-md pt-2 flex items-center justify-between text-outline font-code-sm text-code-sm">
+<span class="flex items-center gap-1 text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> 1. Ring Buffer Kernel Map
+              </span>
+<span class="text-outline">→</span>
+<span class="flex items-center gap-1 text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> 2. Batched Protobuf over gRPC
+              </span>
+<span class="text-outline">→</span>
+<span class="flex items-center gap-1 text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> 3. Parquet / Columnar Blocks
+              </span>
+</div>
+</div>
+</section>
+<!-- REST & gRPC API Live Explorer Card -->
+<section class="bg-surface-container-low rounded-xl p-space-lg shadow-xl" id="api-ref">
+<div class="flex items-start justify-between gap-space-md mb-space-md">
+<div>
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-widest block mb-1">API REFERENCE PREVIEW</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Ingest Raw Trace Payload</h3>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container text-tertiary font-code-sm text-code-sm font-semibold">POST</span>
+<span class="font-code-sm text-code-sm text-on-surface">/v1/traces</span>
+</div>
+</div>
+<div class="space-y-space-sm">
+<!-- Sample Request -->
+<div class="bg-surface-container-lowest rounded-lg p-space-sm">
+<div class="flex items-center justify-between mb-1 text-outline font-label-caps text-label-caps">
+<span>SAMPLE JSON PAYLOAD (OTLP/JSON)</span>
+<span>CONTENT-TYPE: APPLICATION/JSON</span>
+</div>
+<pre class="font-code-sm text-code-sm text-on-surface overflow-x-auto leading-relaxed"><code>{
+  <span class="text-secondary">"resourceSpans"</span>: [{
+    <span class="text-secondary">"resource"</span>: {
+      <span class="text-secondary">"attributes"</span>: [
+        { <span class="text-secondary">"key"</span>: <span class="text-tertiary">"service.name"</span>, <span class="text-secondary">"value"</span>: { <span class="text-secondary">"stringValue"</span>: <span class="text-tertiary">"auth-service"</span> } },
+        { <span class="text-secondary">"key"</span>: <span class="text-tertiary">"deployment.environment"</span>, <span class="text-secondary">"value"</span>: { <span class="text-secondary">"stringValue"</span>: <span class="text-tertiary">"production"</span> } }
+      ]
+    },
+    <span class="text-secondary">"scopeSpans"</span>: [{
+      <span class="text-secondary">"spans"</span>: [{
+        <span class="text-secondary">"traceId"</span>: <span class="text-tertiary">"5b8aa5a2d2c872e8321cf37308d69df2"</span>,
+        <span class="text-secondary">"spanId"</span>: <span class="text-tertiary">"051581bf3cb55c13"</span>,
+        <span class="text-secondary">"name"</span>: <span class="text-tertiary">"POST /api/v2/oauth/token"</span>,
+        <span class="text-secondary">"kind"</span>: 2,
+        <span class="text-secondary">"status"</span>: { <span class="text-secondary">"code"</span>: 1 }
+      }]
+    }]
+  }]
+}</code></pre>
+</div>
+<!-- Sample Response -->
+<div class="bg-surface-container rounded-lg p-space-sm flex items-center justify-between font-code-sm text-code-sm">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-tertiary/20 text-tertiary font-semibold">200 OK</span>
+<span class="text-on-surface-variant font-code-sm">{"status":"ACCEPTED","partialSuccess":false,"received":1}</span>
+</div>
+<span class="text-outline font-code-sm text-xs">Response time: 1.2ms</span>
+</div>
+</div>
+</section>
+<!-- Troubleshooting & Common Scenarios -->
+<section class="bg-surface-container-low rounded-xl p-space-lg shadow-xl">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-space-sm">Edge Case Diagnostics</h3>
+<div class="space-y-space-sm">
+<details class="group bg-surface-container-lowest p-space-sm rounded-lg cursor-pointer">
+<summary class="flex items-center justify-between font-body-md text-body-md text-on-surface font-medium select-none">
+<span>gRPC Status Code: 14 UNAVAILABLE on custom firewall</span>
+<span class="material-symbols-outlined text-outline group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="pt-2 text-on-surface-variant font-body-sm text-body-sm leading-relaxed">
+                Ensure outbound egress rules permit port 4317 TCP over gRPC. If strictly HTTP proxies are enforced, switch endpoint to port 4318 (OTLP/HTTP) and configure HTTP header compression to gzip.
+              </div>
+</details>
+<details class="group bg-surface-container-lowest p-space-sm rounded-lg cursor-pointer">
+<summary class="flex items-center justify-between font-body-md text-body-md text-on-surface font-medium select-none">
+<span>Tail-Sampling Memory Pressure in high RPS environments</span>
+<span class="material-symbols-outlined text-outline group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="pt-2 text-on-surface-variant font-body-sm text-body-sm leading-relaxed">
+                Adjust the collector daemonset buffer size in values.yaml: set <code class="text-secondary">otlp.buffer.maxQueueSize=16384</code> and configure adaptive sampling based on error codes (5xx retain 100%, 2xx sample 5%).
+              </div>
+</details>
+<details class="group bg-surface-container-lowest p-space-sm rounded-lg cursor-pointer">
+<summary class="flex items-center justify-between font-body-md text-body-md text-on-surface font-medium select-none">
+<span>eBPF Kernel Version Requirements</span>
+<span class="material-symbols-outlined text-outline group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="pt-2 text-on-surface-variant font-body-sm text-body-sm leading-relaxed">
+                Requires Linux kernel 5.4 or newer with BTF (BPF Type Format) enabled. On legacy enterprise distros (RHEL 7), the agent automatically falls back to userspace ptrace wrappers.
+              </div>
+</details>
+</div>
+</section>
+</main>
+<!-- RIGHT SIDEBAR: On-This-Page Anchor Navigation & Ops Quick Help -->
+<aside class="hidden lg:block lg:col-span-3">
+<div class="sticky top-24 space-y-space-md">
+<!-- Table of Contents for Current Document -->
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-lg">
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-wider block mb-space-sm">On This Page</span>
+<ul class="space-y-2 border-l border-surface-container pl-3">
+<li>
+<a class="text-on-surface hover:text-primary transition-colors font-body-sm text-body-sm block" href="#step1-auth">
+                  1. Provision Ingestion Key
+                </a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-sm text-body-sm block" href="#step2-install">
+                  2. Deploy Collector / SDK
+                </a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-sm text-body-sm block" href="#step3-verify">
+                  3. Verify Live Ingestion
+                </a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-sm text-body-sm block" href="#architecture">
+                  4. Zero-Copy Architecture
+                </a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-sm text-body-sm block" href="#api-ref">
+                  5. Ingestion REST Preview
+                </a>
+</li>
+</ul>
+</div>
+<!-- Ops & SLA Operational Pulse Card -->
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-lg space-y-space-sm">
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-wider block">Edge Ingest Gateways</span>
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-on-surface-variant flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> us-east-1 (N. Virginia)
+              </span>
+<span class="font-code-sm text-code-sm text-tertiary">99.999%</span>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-on-surface-variant flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> eu-west-1 (Frankfurt)
+              </span>
+<span class="font-code-sm text-code-sm text-tertiary">100.0%</span>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-on-surface-variant flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> ap-northeast-1 (Tokyo)
+              </span>
+<span class="font-code-sm text-code-sm text-tertiary">99.998%</span>
+</div>
+<div class="pt-2">
+<a class="font-code-sm text-code-sm text-secondary hover:underline flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-xs">monitoring</span> Full Telemetry Network Status
+              </a>
+</div>
+</div>
+<!-- Developer Community & Support Card -->
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-lg space-y-space-sm">
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Need Help Deploying?</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Hop into our Discord engineering fleet for live architecture reviews and eBPF debugging sessions with our core maintainers.
+            </p>
+<div class="pt-1 flex flex-col gap-2">
+<a class="px-3 py-2 rounded bg-surface-container hover:bg-surface text-on-surface font-body-sm text-body-sm flex items-center justify-between transition-colors" href="#">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-base">forum</span> Discord Community
+                </span>
+<span class="material-symbols-outlined text-xs text-outline">arrow_forward</span>
+</a>
+<a class="px-3 py-2 rounded bg-surface-container hover:bg-surface text-on-surface font-body-sm text-body-sm flex items-center justify-between transition-colors" href="#">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-base">support_agent</span> Priority SRE Desk
+                </span>
+<span class="material-symbols-outlined text-xs text-outline">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- GitHub Core Repo Mini-Widget -->
+<div class="bg-surface-container-lowest p-space-sm rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-base">star</span>
+<span class="font-code-sm text-code-sm text-on-surface">telemetryhub/core</span>
+</div>
+<span class="font-code-sm text-code-sm text-primary">14.8k ★</span>
+</div>
+</div>
+</aside>
+</div>
+</div>
+<!-- Client-side Interactivity Script -->
+<script>
+    // Tab switching for Code Runtimes
+    const tabButtons = document.querySelectorAll('.install-tab-btn');
+    const codeBlocks = document.querySelectorAll('.install-code-content');
+
+    tabButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        // Reset state
+        tabButtons.forEach(btn => {
+          btn.classList.remove('bg-primary', 'text-on-primary');
+          btn.classList.add('text-on-surface-variant');
+        });
+        codeBlocks.forEach(blk => blk.classList.add('hidden'));
+
+        // Activate selected
+        button.classList.add('bg-primary', 'text-on-primary');
+        button.classList.remove('text-on-surface-variant');
+        const targetId = button.getAttribute('data-target');
+        const activeBlock = document.getElementById(targetId);
+        if (activeBlock) {
+          activeBlock.classList.remove('hidden');
+        }
+      });
+    });
+
+    // Copy Ingest Key functionality
+    const copyKeyBtn = document.getElementById('copyKeyBtn');
+    const copyKeyLabel = document.getElementById('copyKeyLabel');
+    const apiKeyDisplay = document.getElementById('apiKeyDisplay');
+
+    if (copyKeyBtn && apiKeyDisplay) {
+      copyKeyBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(apiKeyDisplay.innerText.trim());
+        copyKeyLabel.innerText = 'COPIED!';
+        copyKeyBtn.classList.add('bg-tertiary', 'text-on-tertiary');
+        setTimeout(() => {
+          copyKeyLabel.innerText = 'COPY';
+          copyKeyBtn.classList.remove('bg-tertiary', 'text-on-tertiary');
+        }, 2000);
+      });
+    }
+
+    // Rotate Key Nonce Simulation
+    const regenerateKeyBtn = document.getElementById('regenerateKeyBtn');
+    if (regenerateKeyBtn && apiKeyDisplay) {
+      regenerateKeyBtn.addEventListener('click', () => {
+        const randomHex = Math.random().toString(16).substring(2, 10) + Math.random().toString(16).substring(2, 10);
+        apiKeyDisplay.innerText = 'th_live_' + randomHex + '2025';
+      });
+    }
+
+    // Copy generic code snippet
+    const copySnippetBtns = document.querySelectorAll('.copy-snippet-btn');
+    copySnippetBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pre = btn.closest('.install-code-content').querySelector('pre');
+        if (pre) {
+          navigator.clipboard.writeText(pre.innerText);
+          const originalText = btn.innerHTML;
+          btn.innerHTML = '<span class="material-symbols-outlined text-sm">done</span> Copied!';
+          setTimeout(() => {
+            btn.innerHTML = originalText;
+          }, 2000);
+        }
+      });
+    });
+
+    // Restart Simulator Console logs
+    const restartSimBtn = document.getElementById('restartSimBtn');
+    const terminalStreamOutput = document.getElementById('terminalStreamOutput');
+
+    if (restartSimBtn && terminalStreamOutput) {
+      restartSimBtn.addEventListener('click', () => {
+        terminalStreamOutput.innerHTML = '';
+        const initialLogs = [
+          { time: '00:00:01', tag: '[CLIENT]', text: 'Re-initiating handshake over HTTP/2 gRPC with TLS v1.3...', color: 'text-on-surface-variant' },
+          { time: '00:00:02', tag: '[AUTH_OK]', text: 'Secret token validated. Cluster tenant active.', color: 'text-tertiary' },
+          { time: '00:00:02', tag: '[CONNECTED]', text: 'Edge multiplexer connection verified.', color: 'text-secondary' },
+          { time: '00:00:03', tag: '[SPAN_ACK]', text: 'Batch #12001 (64 spans) ingested in 0.88ms.', color: 'text-tertiary' }
+        ];
+
+        initialLogs.forEach((item, index) => {
+          setTimeout(() => {
+            const div = document.createElement('div');
+            div.className = 'text-outline font-code-sm';
+            div.innerHTML = `[${item.time}] <span class="${item.color}">${item.tag}</span> ${item.text}`;
+            terminalStreamOutput.appendChild(div);
+            terminalStreamOutput.scrollTop = terminalStreamOutput.scrollHeight;
+          }, index * 400);
+        });
+      });
+    }
+
+    // Keyboard shortcut for search
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        const searchInput = document.getElementById('docsSearchInput');
+        if (searchInput) {
+          searchInput.focus();
+        }
+      }
+    });
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest text-on-surface-variant mt-margin"><div class="h-px w-full bg-gradient-to-r from-transparent via-primary-container/30 to-transparent"></div><div class="max-w-7xl mx-auto px-gutter py-space-xl"><div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-space-xl mb-space-xl"><div class="col-span-2 lg:col-span-1"><div class="flex items-center gap-space-sm mb-space-sm"><img alt="Telemetry Hub Logo" class="h-6 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBP73cDwUbUgVxMKIBKkx3llAV6TIzOr2cN8etSln3isXBr1-vcs2fwjTALY4mQZQoORoEGlJ5XChd58erV8DkTuhCrehUe7UR988co_k8v8Uvoa4N-eQIO5h4ZI1Yl2wwTJGaHXEOBfVv7NP1dJWbwQ_aviTxi1n_pGaOgk9jjKmmD9uj20zWnLVyLHCtCe6SZqkJkLz0oM-FEAWaQEezFE6xgvfvAHWf6bcLHExyN"/><span class="font-headline-sm text-headline-sm text-on-surface">Telemetry Hub</span></div><p class="font-body-sm text-body-sm text-outline mb-space-md max-w-xs">The low-latency observability fabric designed for mission-critical distributed systems and edge runtimes.</p><div class="inline-flex items-center gap-2 px-space-sm py-1 rounded-full bg-tertiary/10 font-label-caps text-label-caps text-tertiary"><span class="w-2 h-2 rounded-full bg-tertiary animate-ping"></span>All Systems Normal (99.99%)</div></div><div><div class="font-headline-sm text-headline-sm text-on-surface mb-space-md">Product</div><ul class="space-y-space-sm"><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">Metrics</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="features" href="#">Distributed Tracing</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="features" href="#">Edge Telemetry</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="features" href="#">Synthetic Probes</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="pricing" href="#">Pricing</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">Changelog</a></li></ul></div><div><div class="font-headline-sm text-headline-sm text-on-surface mb-space-md">Developers</div><ul class="space-y-space-sm"><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="documentation-quickstart" href="#">API Docs</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="documentation-quickstart" href="#">SDKs &amp; Libraries</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="documentation-quickstart" href="#">CLI Toolchain</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">System Status</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">GitHub Core</a></li></ul></div><div><div class="font-headline-sm text-headline-sm text-on-surface mb-space-md">Company</div><ul class="space-y-space-sm"><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">About Us</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">Engineering Blog</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">Careers</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">Security &amp; Compliance</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">Privacy Policy</a></li></ul></div><div><div class="font-headline-sm text-headline-sm text-on-surface mb-space-md">Connect</div><ul class="space-y-space-sm"><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">Twitter / X</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">Discord Community</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">Slack Fleet</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">Status Feed</a></li></ul></div></div><div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md text-outline font-body-sm text-body-sm"><p>© 2025 Telemetry Hub Inc. All rights reserved.</p><div class="flex items-center gap-space-lg"><a class="hover:text-on-surface transition-colors" data-path="product" href="#">Terms of Service</a><a class="hover:text-on-surface transition-colors" data-path="product" href="#">Trust Center</a><a class="hover:text-on-surface transition-colors" data-path="product" href="#">SOC2 Report</a></div></div></div></footer></body></html>

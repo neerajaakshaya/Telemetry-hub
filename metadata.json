@@ -1,0 +1,8 @@
+{
+  "name": "Telemetry Hub",
+  "description": "Real-time telemetry and distributed observability platform with sub-millisecond eBPF tracing, interactive cluster sandbox, predictable pricing, and OpenTelemetry quickstart documentation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

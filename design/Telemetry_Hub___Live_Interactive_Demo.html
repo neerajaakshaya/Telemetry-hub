@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>Telemetry Hub</title><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"surface":"#12131d","inverse-primary":"#6d3bd7","on-tertiary-fixed-variant":"#005236","surface-tint":"#d0bcff","primary-fixed":"#e9ddff","surface-container-lowest":"#0c0d17","on-secondary-container":"#00424e","inverse-on-surface":"#2f303b","on-surface":"#e2e1f0","tertiary-fixed-dim":"#4edea3","on-tertiary":"#003824","secondary-container":"#03b5d3","surface-container-highest":"#33343f","inverse-surface":"#e2e1f0","on-primary":"#3c0091","on-surface-variant":"#cbc3d7","outline-variant":"#494454","secondary-fixed":"#acedff","primary":"#d0bcff","on-secondary":"#003640","primary-container":"#a078ff","on-tertiary-fixed":"#002113","secondary":"#4cd7f6","secondary-fixed-dim":"#4cd7f6","primary-fixed-dim":"#d0bcff","surface-container-high":"#282934","on-primary-container":"#340080","on-secondary-fixed":"#001f26","background":"#12131d","on-background":"#e2e1f0","error":"#ffb4ab","surface-container-low":"#1a1b25","tertiary":"#4edea3","on-error":"#690005","surface-variant":"#33343f","on-primary-fixed":"#23005c","tertiary-fixed":"#6ffbbe","surface-dim":"#12131d","surface-bright":"#383844","outline":"#958ea0","surface-container":"#1e1f2a","on-primary-fixed-variant":"#5516be","on-tertiary-container":"#00311f","error-container":"#93000a","on-secondary-fixed-variant":"#004e5c","tertiary-container":"#00a572","on-error-container":"#ffdad6"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-xs":"0.25rem","space-sm":"0.5rem","gutter-mobile":"1rem","margin":"3rem","margin-mobile":"1.25rem","space-lg":"1.5rem","gutter":"1.5rem","space-xl":"2.5rem","space-md":"1rem"},"fontFamily":{"headline-lg":["Inter"],"display-hero-mobile":["Inter"],"body-md":["Inter"],"headline-sm":["Inter"],"headline-md":["Inter"],"label-caps":["JetBrains Mono"],"display-hero":["Inter"],"body-lg":["Inter"],"code-sm":["JetBrains Mono"],"code-lg":["JetBrains Mono"],"body-sm":["Inter"]},"fontSize":{"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"600"}],"display-hero-mobile":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"22px","letterSpacing":"0em","fontWeight":"400"}],"headline-sm":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-caps":["10px",{"lineHeight":"14px","letterSpacing":"0.08em","fontWeight":"600"}],"display-hero":["56px",{"lineHeight":"64px","letterSpacing":"-0.03em","fontWeight":"700"}],"body-lg":["16px",{"lineHeight":"26px","letterSpacing":"-0.005em","fontWeight":"400"}],"code-sm":["11px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"500"}],"code-lg":["14px",{"lineHeight":"22px","letterSpacing":"-0.01em","fontWeight":"500"}],"body-sm":["12px",{"lineHeight":"18px","letterSpacing":"0.01em","fontWeight":"400"}]}}}}</script></head><body class="bg-background font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="h-16 max-w-7xl mx-auto px-gutter flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md flex-shrink-0"><a class="flex items-center gap-space-sm group" data-path="product" href="#"><img alt="Telemetry Hub Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBP73cDwUbUgVxMKIBKkx3llAV6TIzOr2cN8etSln3isXBr1-vcs2fwjTALY4mQZQoORoEGlJ5XChd58erV8DkTuhCrehUe7UR988co_k8v8Uvoa4N-eQIO5h4ZI1Yl2wwTJGaHXEOBfVv7NP1dJWbwQ_aviTxi1n_pGaOgk9jjKmmD9uj20zWnLVyLHCtCe6SZqkJkLz0oM-FEAWaQEezFE6xgvfvAHWf6bcLHExyN"/><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight group-hover:text-primary transition-colors">Telemetry Hub</span></a><div class="hidden sm:inline-flex items-center gap-1.5 px-space-xs py-0.5 rounded-full bg-tertiary/10 text-tertiary font-label-caps text-label-caps"><span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>v2.4 LIVE</div></div><nav class="hidden lg:flex items-center gap-space-lg" data-active-classes="text-primary font-headline-sm"><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="product" href="#">Product</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="features" href="#">Features</a><a aria-current="page" class="transition-colors text-primary font-headline-sm" data-path="live-demo" href="#">Live Demo</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="pricing" href="#">Pricing</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="documentation" href="#">Documentation</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="customers" href="#">Customers</a></nav><div class="flex items-center gap-space-md flex-shrink-0"><a class="hidden sm:inline-block font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="sign-in" href="#">Sign in</a><a class="inline-flex items-center justify-center px-space-md py-space-xs rounded bg-gradient-to-r from-inverse-primary via-primary-container to-primary text-on-primary font-body-sm text-body-sm shadow-[0_0_16px_rgba(160,120,255,0.35)] hover:shadow-[0_0_24px_rgba(208,188,255,0.6)] transition-all" data-path="trial" href="#">Start Free Trial</a><div class="flex items-center gap-space-xs pl-space-xs"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-outline-variant/30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7B9DT44DZmhlu43YFoJDmPBi18tzbS8ibhwKn5z8kY6DVvw1JC4WVdbrKXaqPU1D32HjrMHYT-9ewF7b6A8O2_57YmbP1kRMo8O1SE4MDNAHImyrk0jJorbBcEfvpVBG7ewJPk9M8ZsoXY_rEwNoGE1X4CDaq_2f2gscK9DXS-apX78lnOP51SPLazG-uTINnRoS-9A3cZYg4plx8qUk3C9iBnkOE8D6ZoDR22CA"/></div></div></div></header><main class="w-full pt-16 bg-background relative min-h-screen"><div class="flex flex-col w-full">
+<!-- Interactive Sandbox Workspace Container -->
+<div class="max-w-7xl mx-auto px-gutter w-full py-space-lg flex flex-col gap-space-lg">
+<!-- Header Section (Tailored to App Shell context, no duplicated H1) -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md">
+<div class="max-w-3xl">
+<div class="inline-flex items-center gap-2 px-space-xs py-0.5 rounded-full bg-tertiary/10 text-tertiary font-label-caps text-label-caps mb-space-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+          SIMULATION ENVIRONMENT • CLUSTER ALPHA-09
+        </div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Experience Telemetry Hub in Real Time</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Explore an active cluster simulating 8 live production microservices across Payments, Cloud Infrastructure, Databases, and Security with active load and simulated anomalies.</p>
+</div>
+<div class="flex items-center gap-space-sm flex-shrink-0">
+<button class="px-space-md py-space-xs rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-body-sm text-body-sm transition-all flex items-center gap-1.5" id="scenarioResetBtn">
+<span class="material-symbols-outlined text-sm">refresh</span>
+          Reset State
+        </button>
+<button class="px-space-md py-space-xs rounded bg-surface-container-high hover:bg-surface-container-highest text-secondary font-code-sm text-code-sm transition-all flex items-center gap-1.5" id="exportDumpBtn">
+<span class="material-symbols-outlined text-sm">data_object</span>
+          Export JSON
+        </button>
+</div>
+</div>
+<!-- Top Sandbox Control Console -->
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-xl flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-space-md">
+<!-- Live streaming toggle + scenario selector -->
+<div class="flex flex-wrap items-center gap-space-md">
+<!-- Live stream indicator badge -->
+<button class="flex items-center gap-2 px-space-md py-1.5 rounded-full bg-tertiary/10 text-tertiary font-label-caps text-label-caps hover:bg-tertiary/20 transition-all select-none" id="streamToggle">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75" id="streamPing"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span>
+</span>
+<span id="streamStatusText">LIVE STREAMING ACTIVE</span>
+</button>
+<!-- Scenario selector -->
+<div class="flex items-center gap-2">
+<span class="font-code-sm text-code-sm text-outline">Scenario:</span>
+<div class="relative inline-block">
+<select class="bg-surface-container-lowest text-on-surface font-code-sm text-code-sm px-space-md py-1.5 rounded appearance-none cursor-pointer focus:outline-none focus:bg-surface-container-high pr-8" id="scenarioSelector">
+<option selected="" value="normal">Normal Traffic Pattern</option>
+<option value="surge">Black Friday Surge (+340% Load)</option>
+<option value="dbspike">Database Latency Spike (p99 &gt; 420ms)</option>
+<option value="ddos">Auth DDOS Threat Influx</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1.5 text-outline pointer-events-none text-base">expand_more</span>
+</div>
+</div>
+<!-- Sampling Rate -->
+<div class="flex items-center gap-2">
+<span class="font-code-sm text-code-sm text-outline">Poll Cadence:</span>
+<div class="inline-flex bg-surface-container-lowest p-0.5 rounded">
+<button class="poll-rate-btn px-2.5 py-0.5 rounded text-on-surface bg-primary/20 text-primary font-code-sm text-code-sm" data-rate="1000">1s</button>
+<button class="poll-rate-btn px-2.5 py-0.5 rounded text-outline hover:text-on-surface font-code-sm text-code-sm" data-rate="3000">3s</button>
+<button class="poll-rate-btn px-2.5 py-0.5 rounded text-outline hover:text-on-surface font-code-sm text-code-sm" data-rate="5000">5s</button>
+</div>
+</div>
+</div>
+<!-- Quick Session Telemetry Metadata -->
+<div class="flex items-center gap-space-lg text-outline font-code-sm text-code-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-xs text-secondary">memory</span>
+<span>Buffer: <span class="text-on-surface" id="bufferStats">1,492 pkts/sec</span></span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-xs text-tertiary">swap_horiz</span>
+<span>Clock Offset: <span class="text-on-surface">±0.14ms</span></span>
+</div>
+<div class="hidden sm:flex items-center gap-1.5">
+<span class="material-symbols-outlined text-xs text-primary">lan</span>
+<span class="text-primary font-bold">8 Shards Ready</span>
+</div>
+</div>
+</div>
+<!-- Quick KPI Telemetry Cards Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- KPI 1 -->
+<div class="bg-surface-container-low p-space-md rounded-xl shadow-md flex flex-col justify-between relative overflow-hidden group hover:bg-surface-container transition-all">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-code-sm text-code-sm text-outline uppercase">Active Throughput</span>
+<span class="p-1 rounded bg-secondary/10 text-secondary material-symbols-outlined text-base">speed</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface" id="kpiVolume">$207.6k</span>
+<span class="text-tertiary font-code-sm text-code-sm inline-flex items-center">↑ 12.4%</span>
+</div>
+<div class="mt-space-sm flex items-center justify-between text-outline font-code-sm text-code-sm">
+<span>Processed Tx / sec</span>
+<span class="text-on-surface">18,420 eps</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-1 rounded-full mt-2 overflow-hidden">
+<div class="bg-secondary h-full rounded-full transition-all duration-500" style="width: 74%"></div>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container-low p-space-md rounded-xl shadow-md flex flex-col justify-between relative overflow-hidden group hover:bg-surface-container transition-all">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-code-sm text-code-sm text-outline uppercase">Node Mesh Health</span>
+<span class="p-1 rounded bg-tertiary/10 text-tertiary material-symbols-outlined text-base">hub</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface" id="kpiNodes">8/8</span>
+<span class="text-tertiary font-code-sm text-code-sm">Synchronized</span>
+</div>
+<div class="mt-space-sm flex items-center justify-between text-outline font-code-sm text-code-sm">
+<span>Consensus Epoch</span>
+<span class="text-on-surface">#91,241</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-1 rounded-full mt-2 overflow-hidden">
+<div class="bg-tertiary h-full rounded-full transition-all duration-500" style="width: 100%"></div>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container-low p-space-md rounded-xl shadow-md flex flex-col justify-between relative overflow-hidden group hover:bg-surface-container transition-all">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-code-sm text-code-sm text-outline uppercase">Global Error Rate</span>
+<span class="p-1 rounded bg-primary/10 text-primary material-symbols-outlined text-base">emergency_home</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-tertiary" id="kpiErrors">0.012%</span>
+<span class="text-outline font-code-sm text-code-sm">SLO 99.95%</span>
+</div>
+<div class="mt-space-sm flex items-center justify-between text-outline font-code-sm text-code-sm">
+<span>HTTP 5xx Failures</span>
+<span class="text-on-surface" id="kpiErrorCount">3 total / 24h</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-1 rounded-full mt-2 overflow-hidden">
+<div class="bg-tertiary h-full rounded-full transition-all duration-500" id="kpiErrorBar" style="width: 4%"></div>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface-container-low p-space-md rounded-xl shadow-md flex flex-col justify-between relative overflow-hidden group hover:bg-surface-container transition-all">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-code-sm text-code-sm text-outline uppercase">Avg Cluster Latency</span>
+<span class="p-1 rounded bg-secondary-container/20 text-secondary material-symbols-outlined text-base">timer</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface" id="kpiLatency">24ms</span>
+<span class="text-secondary font-code-sm text-code-sm">p95: 38ms</span>
+</div>
+<div class="mt-space-sm flex items-center justify-between text-outline font-code-sm text-code-sm">
+<span>Synthetic Edge Pings</span>
+<span class="text-on-surface">14 Regions</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-1 rounded-full mt-2 overflow-hidden">
+<div class="bg-secondary h-full rounded-full transition-all duration-500" id="kpiLatencyBar" style="width: 28%"></div>
+</div>
+</div>
+</div>
+<!-- Cluster Load Distribution Visualizer & Micro-Bar Overview -->
+<div class="bg-surface-container-low p-space-md rounded-xl shadow-md flex flex-col gap-space-sm">
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="font-headline-sm text-headline-sm text-on-surface">Real-Time Load Spectrum</span>
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-wider">Dynamic Topology Partition</span>
+</div>
+<div class="flex items-center gap-space-md font-code-sm text-code-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="text-on-surface-variant">Payments</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+<span class="text-on-surface-variant">Cloud Core</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+<span class="text-on-surface-variant">Storage</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-inverse-primary"></span>
+<span class="text-on-surface-variant">Security</span>
+</div>
+</div>
+</div>
+<!-- Multi-segment dynamic load bar -->
+<div class="w-full bg-surface-container-lowest h-3 rounded-full overflow-hidden flex gap-0.5 p-0.5">
+<div class="bg-secondary h-full rounded-l-full transition-all duration-500" id="barPayments" style="width: 32%" title="Payments: 32%"></div>
+<div class="bg-primary h-full transition-all duration-500" id="barCloud" style="width: 28%" title="Cloud: 28%"></div>
+<div class="bg-tertiary h-full transition-all duration-500" id="barStorage" style="width: 24%" title="Storage: 24%"></div>
+<div class="bg-inverse-primary h-full rounded-r-full transition-all duration-500" id="barSecurity" style="width: 16%" title="Security: 16%"></div>
+</div>
+<!-- Quick load stats label -->
+<div class="flex items-center justify-between text-outline font-code-sm text-code-sm">
+<span>Aggregate Traffic Ingest: <strong class="text-on-surface" id="trafficIngestVal">4.88 Gbps</strong></span>
+<span>Peak Threshold Capacity: <strong>20 Gbps</strong></span>
+</div>
+</div>
+<!-- Multi-Tag Channel Filter Bar & Status Filters -->
+<div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-space-sm bg-surface-container-low px-space-md py-space-xs rounded-xl shadow-sm">
+<!-- Category filters -->
+<div class="flex flex-wrap items-center gap-1.5">
+<span class="text-outline font-label-caps text-label-caps uppercase mr-1">Channel:</span>
+<button class="channel-filter-btn px-3 py-1 rounded-full text-on-primary bg-primary-container font-code-sm text-code-sm" data-category="all">All Channels (8)</button>
+<button class="channel-filter-btn px-3 py-1 rounded-full text-on-surface-variant bg-surface-container-high hover:bg-surface-container-highest font-code-sm text-code-sm transition-all" data-category="cloud">Cloud (2)</button>
+<button class="channel-filter-btn px-3 py-1 rounded-full text-on-surface-variant bg-surface-container-high hover:bg-surface-container-highest font-code-sm text-code-sm transition-all" data-category="payments">Payments (2)</button>
+<button class="channel-filter-btn px-3 py-1 rounded-full text-on-surface-variant bg-surface-container-high hover:bg-surface-container-highest font-code-sm text-code-sm transition-all" data-category="security">Security (2)</button>
+<button class="channel-filter-btn px-3 py-1 rounded-full text-on-surface-variant bg-surface-container-high hover:bg-surface-container-highest font-code-sm text-code-sm transition-all" data-category="storage">Storage (2)</button>
+</div>
+<!-- Status state toggles -->
+<div class="flex items-center gap-1.5 self-end md:self-auto">
+<span class="text-outline font-label-caps text-label-caps uppercase mr-1">Status:</span>
+<button class="status-filter-btn px-2.5 py-0.5 rounded text-tertiary bg-tertiary/10 font-label-caps text-label-caps" data-status="all">ALL</button>
+<button class="status-filter-btn px-2.5 py-0.5 rounded text-outline hover:text-on-surface font-label-caps text-label-caps" data-status="online">ONLINE</button>
+<button class="status-filter-btn px-2.5 py-0.5 rounded text-outline hover:text-on-surface font-label-caps text-label-caps" data-status="syncing">SYNCING</button>
+<button class="status-filter-btn px-2.5 py-0.5 rounded text-outline hover:text-on-surface font-label-caps text-label-caps" data-status="idle">IDLE</button>
+</div>
+</div>
+<!-- Main Workspace Split: Nodes Interactive Grid + Side Inspector Drawer -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Microservice Nodes Grid (Col 7 or 8 on desktop) -->
+<div class="lg:col-span-7 xl:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-space-md" id="nodesGrid">
+<!-- Node 1: Stripe Gateway V3 -->
+<div class="node-card bg-surface-container-low hover:bg-surface-container p-space-md rounded-xl shadow-md cursor-pointer transition-all duration-200 group relative" data-category="payments" data-node-id="node-stripe" data-status="online">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Stripe Gateway V3</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary/10 text-secondary font-code-sm text-code-sm">Payments</span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs font-code-sm text-code-sm mb-space-sm">
+<div>
+<span class="text-outline text-xs block">Throughput</span>
+<span class="text-on-surface font-bold text-sm node-throughput">4,120 tx/s</span>
+</div>
+<div>
+<span class="text-outline text-xs block">P99 Latency</span>
+<span class="text-tertiary font-bold text-sm node-p99">18ms</span>
+</div>
+</div>
+<!-- Micro Sparkline SVG -->
+<div class="h-10 w-full mb-space-xs">
+<svg class="w-full h-full text-secondary stroke-current fill-none stroke-2" viewbox="0 0 200 40">
+<path d="M0,28 Q20,32 40,24 T80,18 T120,25 T160,12 T200,20"></path>
+</svg>
+</div>
+<div class="flex items-center justify-between text-outline font-label-caps text-label-caps pt-1">
+<span>MEM: 54% | CPU: 38%</span>
+<span class="text-tertiary font-bold">STABLE</span>
+</div>
+</div>
+<!-- Node 2: AWS Cluster US-East -->
+<div class="node-card bg-surface-container-low hover:bg-surface-container p-space-md rounded-xl shadow-md cursor-pointer transition-all duration-200 group relative" data-category="cloud" data-node-id="node-aws" data-status="online">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">AWS Cluster US-East</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary font-code-sm text-code-sm">Cloud</span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs font-code-sm text-code-sm mb-space-sm">
+<div>
+<span class="text-outline text-xs block">Throughput</span>
+<span class="text-on-surface font-bold text-sm node-throughput">12,890 req/s</span>
+</div>
+<div>
+<span class="text-outline text-xs block">P99 Latency</span>
+<span class="text-tertiary font-bold text-sm node-p99">22ms</span>
+</div>
+</div>
+<div class="h-10 w-full mb-space-xs">
+<svg class="w-full h-full text-primary stroke-current fill-none stroke-2" viewbox="0 0 200 40">
+<path d="M0,22 Q30,10 60,25 T120,30 T160,16 T200,14"></path>
+</svg>
+</div>
+<div class="flex items-center justify-between text-outline font-label-caps text-label-caps pt-1">
+<span>MEM: 71% | CPU: 64%</span>
+<span class="text-tertiary font-bold">OPTIMAL</span>
+</div>
+</div>
+<!-- Node 3: Postgres Primary DB -->
+<div class="node-card bg-surface-container-low hover:bg-surface-container p-space-md rounded-xl shadow-md cursor-pointer transition-all duration-200 group relative" data-category="storage" data-node-id="node-postgres" data-status="online">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse" id="postgresStatusDot"></span>
+<span class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Postgres Primary DB</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-tertiary/10 text-tertiary font-code-sm text-code-sm">Storage</span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs font-code-sm text-code-sm mb-space-sm">
+<div>
+<span class="text-outline text-xs block">Active Conn</span>
+<span class="text-on-surface font-bold text-sm node-throughput">648 / 800</span>
+</div>
+<div>
+<span class="text-outline text-xs block">Query P99</span>
+<span class="text-tertiary font-bold text-sm node-p99" id="postgresP99">14ms</span>
+</div>
+</div>
+<div class="h-10 w-full mb-space-xs">
+<svg class="w-full h-full text-tertiary stroke-current fill-none stroke-2" viewbox="0 0 200 40">
+<path d="M0,20 Q40,24 80,16 T140,22 T180,18 T200,15" id="postgresSparkPath"></path>
+</svg>
+</div>
+<div class="flex items-center justify-between text-outline font-label-caps text-label-caps pt-1">
+<span>IOPS: 12.4k | REPLICA LAG: 0.8ms</span>
+<span class="text-tertiary font-bold" id="postgresBadge">HEALTHY</span>
+</div>
+</div>
+<!-- Node 4: Crypto Clearing Node -->
+<div class="node-card bg-surface-container-low hover:bg-surface-container p-space-md rounded-xl shadow-md cursor-pointer transition-all duration-200 group relative" data-category="payments" data-node-id="node-crypto" data-status="syncing">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span>
+<span class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Crypto Clearing Node</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary/10 text-secondary font-code-sm text-code-sm">Payments</span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs font-code-sm text-code-sm mb-space-sm">
+<div>
+<span class="text-outline text-xs block">Settlements</span>
+<span class="text-on-surface font-bold text-sm node-throughput">890 blk/min</span>
+</div>
+<div>
+<span class="text-outline text-xs block">Batch Latency</span>
+<span class="text-secondary font-bold text-sm node-p99">48ms</span>
+</div>
+</div>
+<div class="h-10 w-full mb-space-xs">
+<svg class="w-full h-full text-secondary stroke-current fill-none stroke-2" viewbox="0 0 200 40">
+<path d="M0,30 Q35,28 70,35 T140,12 T180,25 T200,10"></path>
+</svg>
+</div>
+<div class="flex items-center justify-between text-outline font-label-caps text-label-caps pt-1">
+<span>MEM: 43% | ETH+SOL GWS</span>
+<span class="text-secondary font-bold">SYNCING BLOCKS</span>
+</div>
+</div>
+<!-- Node 5: Threat Sentinel AI -->
+<div class="node-card bg-surface-container-low hover:bg-surface-container p-space-md rounded-xl shadow-md cursor-pointer transition-all duration-200 group relative" data-category="security" data-node-id="node-threat" data-status="online">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse" id="threatStatusDot"></span>
+<span class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Threat Sentinel AI</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-inverse-primary/10 text-primary font-code-sm text-code-sm">Security</span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs font-code-sm text-code-sm mb-space-sm">
+<div>
+<span class="text-outline text-xs block">Traffic Scanned</span>
+<span class="text-on-surface font-bold text-sm node-throughput" id="threatThroughput">1.28 GB/s</span>
+</div>
+<div>
+<span class="text-outline text-xs block">Anomalies Dropped</span>
+<span class="text-tertiary font-bold text-sm node-p99" id="threatDrops">0.003%</span>
+</div>
+</div>
+<div class="h-10 w-full mb-space-xs">
+<svg class="w-full h-full text-inverse-primary stroke-current fill-none stroke-2" viewbox="0 0 200 40">
+<path d="M0,26 Q50,22 90,26 T150,24 T200,22" id="threatSparkPath"></path>
+</svg>
+</div>
+<div class="flex items-center justify-between text-outline font-label-caps text-label-caps pt-1">
+<span>INSPECT DEPTH: L7 REALTIME</span>
+<span class="text-tertiary font-bold" id="threatBadge">SECURE</span>
+</div>
+</div>
+<!-- Node 6: OAuth SSO Vault -->
+<div class="node-card bg-surface-container-low hover:bg-surface-container p-space-md rounded-xl shadow-md cursor-pointer transition-all duration-200 group relative" data-category="security" data-node-id="node-auth" data-status="online">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">OAuth SSO Vault</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-inverse-primary/10 text-primary font-code-sm text-code-sm">Security</span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs font-code-sm text-code-sm mb-space-sm">
+<div>
+<span class="text-outline text-xs block">Token Verifications</span>
+<span class="text-on-surface font-bold text-sm node-throughput">9,410 /sec</span>
+</div>
+<div>
+<span class="text-outline text-xs block">JWT Sign Latency</span>
+<span class="text-tertiary font-bold text-sm node-p99">1.8ms</span>
+</div>
+</div>
+<div class="h-10 w-full mb-space-xs">
+<svg class="w-full h-full text-primary stroke-current fill-none stroke-2" viewbox="0 0 200 40">
+<path d="M0,18 Q40,15 80,20 T140,16 T180,21 T200,18"></path>
+</svg>
+</div>
+<div class="flex items-center justify-between text-outline font-label-caps text-label-caps pt-1">
+<span>SESSION POOL: 99.4% HIT</span>
+<span class="text-tertiary font-bold">READY</span>
+</div>
+</div>
+<!-- Node 7: Redis Cache Layer -->
+<div class="node-card bg-surface-container-low hover:bg-surface-container p-space-md rounded-xl shadow-md cursor-pointer transition-all duration-200 group relative" data-category="storage" data-node-id="node-redis" data-status="online">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Redis Cache Layer</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-tertiary/10 text-tertiary font-code-sm text-code-sm">Storage</span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs font-code-sm text-code-sm mb-space-sm">
+<div>
+<span class="text-outline text-xs block">Key Ops/sec</span>
+<span class="text-on-surface font-bold text-sm node-throughput">64.2k ops</span>
+</div>
+<div>
+<span class="text-outline text-xs block">Hit Ratio</span>
+<span class="text-tertiary font-bold text-sm node-p99">99.1%</span>
+</div>
+</div>
+<div class="h-10 w-full mb-space-xs">
+<svg class="w-full h-full text-tertiary stroke-current fill-none stroke-2" viewbox="0 0 200 40">
+<path d="M0,15 Q30,12 60,18 T120,10 T160,15 T200,12"></path>
+</svg>
+</div>
+<div class="flex items-center justify-between text-outline font-label-caps text-label-caps pt-1">
+<span>MEMORY EVIC: 0/s</span>
+<span class="text-tertiary font-bold">WARM</span>
+</div>
+</div>
+<!-- Node 8: EU Edge Worker -->
+<div class="node-card bg-surface-container-low hover:bg-surface-container p-space-md rounded-xl shadow-md cursor-pointer transition-all duration-200 group relative" data-category="cloud" data-node-id="node-worker" data-status="idle">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<span class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">EU Edge Worker</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary font-code-sm text-code-sm">Cloud</span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs font-code-sm text-code-sm mb-space-sm">
+<div>
+<span class="text-outline text-xs block">Executions</span>
+<span class="text-on-surface font-bold text-sm node-throughput">120 req/s</span>
+</div>
+<div>
+<span class="text-outline text-xs block">Cold Start</span>
+<span class="text-outline font-bold text-sm node-p99">2.1ms</span>
+</div>
+</div>
+<div class="h-10 w-full mb-space-xs">
+<svg class="w-full h-full text-outline stroke-current fill-none stroke-2 opacity-60" viewbox="0 0 200 40">
+<path d="M0,32 Q50,30 100,32 T170,30 T200,31"></path>
+</svg>
+</div>
+<div class="flex items-center justify-between text-outline font-label-caps text-label-caps pt-1">
+<span>FRANKFURT POD-04</span>
+<span class="text-outline font-bold">STANDBY IDLE</span>
+</div>
+</div>
+</div>
+<!-- Side Inspector Panel (Persistent Detail Workspace) -->
+<div class="lg:col-span-5 xl:col-span-4 bg-surface-container-low p-space-md rounded-xl shadow-xl flex flex-col gap-space-md sticky top-20" id="inspectorPanel">
+<!-- Inspector Header -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-xl">troubleshoot</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Node Inspector</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-primary/20 text-primary font-code-sm text-code-sm" id="inspectSelectedBadge">
+            Stripe Gateway V3
+          </span>
+</div>
+<!-- Metric Details Tabs -->
+<div class="grid grid-cols-3 gap-1 bg-surface-container-lowest p-1 rounded font-code-sm text-code-sm text-center">
+<button class="inspect-tab-btn py-1 rounded bg-surface-container-high text-on-surface" data-tab="telemetry">Telemetry</button>
+<button class="inspect-tab-btn py-1 rounded text-outline hover:text-on-surface" data-tab="memory">Runtime</button>
+<button class="inspect-tab-btn py-1 rounded text-outline hover:text-on-surface" data-tab="json">Raw JSON</button>
+</div>
+<!-- Tab 1: Live Telemetry Gauges -->
+<div class="flex flex-col gap-space-sm" id="tabContentTelemetry">
+<div class="bg-surface-container p-space-sm rounded-lg flex items-center justify-between">
+<div>
+<div class="text-outline font-code-sm text-code-sm">Active Inbound RPS</div>
+<div class="font-headline-md text-headline-md text-on-surface" id="inspectRps">4,120 <span class="text-outline text-xs">req/sec</span></div>
+</div>
+<div class="w-16 h-12 flex items-end gap-1">
+<span class="w-2.5 bg-primary/30 h-6 rounded-t"></span>
+<span class="w-2.5 bg-primary/50 h-8 rounded-t"></span>
+<span class="w-2.5 bg-primary/80 h-10 rounded-t"></span>
+<span class="w-2.5 bg-secondary h-12 rounded-t"></span>
+</div>
+</div>
+<div class="bg-surface-container p-space-sm rounded-lg flex items-center justify-between">
+<div>
+<div class="text-outline font-code-sm text-code-sm">Tail Latency (P99.9)</div>
+<div class="font-headline-md text-headline-md text-tertiary" id="inspectTailLatency">18.4 <span class="text-outline text-xs">ms</span></div>
+</div>
+<div class="text-right">
+<span class="inline-block px-1.5 py-0.5 rounded bg-tertiary/10 text-tertiary font-code-sm text-code-sm">SLA Passed</span>
+<div class="text-outline font-code-sm text-code-sm text-xs mt-0.5">Threshold: 120ms</div>
+</div>
+</div>
+<!-- Live Event Log -->
+<div class="bg-surface-container-lowest p-space-sm rounded-lg flex flex-col gap-1">
+<span class="text-outline font-label-caps text-label-caps uppercase">Telemetry Event Log</span>
+<div class="font-code-sm text-code-sm space-y-1 h-28 overflow-y-auto pr-1" id="inspectorLogConsole">
+<div class="text-outline"><span class="text-primary">[16:04:12]</span> Healthcheck ping: 200 OK (2ms)</div>
+<div class="text-outline"><span class="text-secondary">[16:04:14]</span> Ingested batch #41920: 384 metrics</div>
+<div class="text-outline"><span class="text-tertiary">[16:04:15]</span> Shard rebalance completed cleanly</div>
+<div class="text-outline"><span class="text-primary">[16:04:16]</span> TLS 1.3 Handshake session reused</div>
+</div>
+</div>
+</div>
+<!-- Tab 2: Runtime Specs (Hidden by default) -->
+<div class="hidden flex-col gap-space-sm" id="tabContentMemory">
+<div class="space-y-space-xs font-code-sm text-code-sm">
+<div class="flex justify-between text-outline">
+<span>Heap Allocation:</span>
+<span class="text-on-surface">1,024 MB / 2,048 MB</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 50%"></div>
+</div>
+<div class="flex justify-between text-outline pt-2">
+<span>Thread Pool Saturation:</span>
+<span class="text-on-surface">16 / 64 Workers Active</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 25%"></div>
+</div>
+<div class="flex justify-between text-outline pt-2">
+<span>Kernel Epoll Wait:</span>
+<span class="text-tertiary">0.03ms (Zero queue)</span>
+</div>
+</div>
+<div class="bg-surface-container p-space-sm rounded-lg mt-space-xs">
+<span class="text-outline font-label-caps text-label-caps block mb-1">PROBE SIGNATURE</span>
+<code class="text-on-surface font-code-sm text-code-sm block break-all">telemetry-agent:v2.4.1+x86_64-musl (eBPF attached)</code>
+</div>
+</div>
+<!-- Tab 3: Raw JSON Inspector (Hidden by default) -->
+<div class="hidden flex-col" id="tabContentJson">
+<pre class="bg-surface-container-lowest p-space-sm rounded-lg font-code-sm text-code-sm text-tertiary h-48 overflow-auto whitespace-pre leading-snug" id="jsonViewer">{
+  "node_id": "stripe-gateway-v3",
+  "status": "online",
+  "mesh_zone": "us-east-1a",
+  "telemetry": {
+    "rps": 4120,
+    "p99_ms": 18.4,
+    "error_rate": 0.0001,
+    "ebpf_probes": 14
+  }
+}</pre>
+</div>
+<!-- Panel Quick Action -->
+<button class="w-full py-space-xs rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-body-sm text-body-sm transition-all flex items-center justify-center gap-1.5" id="triggerProbeBtn">
+<span class="material-symbols-outlined text-sm text-primary">play_arrow</span>
+          Dispatch Diagnostic Probe
+        </button>
+</div>
+</div>
+<!-- Interactive Query Simulation Terminal -->
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-xl flex flex-col gap-space-sm">
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-lg">terminal</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Live PromQL &amp; Trace Query Engine</span>
+</div>
+<span class="font-code-sm text-code-sm text-outline">Simulated Query Execution Time: <strong class="text-tertiary">1.4ms</strong></span>
+</div>
+<!-- Search & Query Execution Bar -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+<div class="relative flex-grow">
+<input class="w-full bg-surface-container-lowest text-on-surface font-code-sm text-code-sm px-space-md py-2.5 rounded focus:outline-none focus:bg-surface-container-high text-xs placeholder:text-outline" id="queryInput" placeholder="Enter PromQL, LogQL, or Trace ID..." type="text" value="sum(rate(http_requests_total{status=~'5..'}[1m])) by (service)"/>
+<span class="absolute right-3 top-2 font-code-sm text-code-sm text-outline select-none hidden md:inline">⌘K</span>
+</div>
+<button class="px-space-lg py-2.5 rounded bg-primary-container hover:bg-inverse-primary text-on-primary font-body-sm text-body-sm transition-all flex items-center justify-center gap-1.5 flex-shrink-0" id="runQueryBtn">
+<span class="material-symbols-outlined text-sm">bolt</span>
+          Execute Query
+        </button>
+</div>
+<!-- Quick query templates -->
+<div class="flex flex-wrap items-center gap-2 pt-1">
+<span class="text-outline font-label-caps text-label-caps">Presets:</span>
+<button class="query-preset-btn px-2 py-0.5 rounded bg-surface-container-high hover:bg-surface-container-highest text-secondary font-code-sm text-code-sm" data-q="sum(rate(http_requests_total{status=~'5..'}[1m])) by (service)">HTTP 5xx Spikes</button>
+<button class="query-preset-btn px-2 py-0.5 rounded bg-surface-container-high hover:bg-surface-container-highest text-secondary font-code-sm text-code-sm" data-q="histogram_quantile(0.99, sum(rate(http_request_duration_seconds_bucket[5m])) by (le))">P99 Latency Curve</button>
+<button class="query-preset-btn px-2 py-0.5 rounded bg-surface-container-high hover:bg-surface-container-highest text-secondary font-code-sm text-code-sm" data-q="container_memory_working_set_bytes{name=~'.*stripe.*'}">Stripe Mem Growth</button>
+</div>
+<!-- Query Output Log Card -->
+<div class="bg-surface-container-lowest p-space-sm rounded font-code-sm text-code-sm text-on-surface-variant flex items-center justify-between" id="queryOutputBox">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span>Result: <strong class="text-on-surface">3 series returned</strong> in 0.0014s • Filter matched 8 instances</span>
+</div>
+<span class="text-outline text-xs">Vector Match: OK</span>
+</div>
+</div>
+<!-- Guided Tour Callout Section -->
+<div class="bg-gradient-to-r from-surface-container-high via-surface-container to-surface-container-low p-space-xl rounded-xl shadow-xl flex flex-col md:flex-row items-center justify-between gap-space-lg">
+<div class="flex flex-col gap-1 max-w-2xl">
+<div class="inline-flex items-center gap-2 text-primary font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-base">explore</span>
+          ZERO AGENT OVERHEAD
+        </div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Test drive query capabilities without installing anything</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Deploy our open-source eBPF collector daemon or stream raw OpenTelemetry metrics directly into your private sandbox cluster in under 120 seconds.</p>
+</div>
+<div class="flex flex-col sm:flex-row items-center gap-space-sm flex-shrink-0 w-full md:w-auto">
+<a class="w-full sm:w-auto px-space-lg py-space-sm rounded bg-surface-container-lowest hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm transition-all text-center" data-path="documentation" href="#">
+          Read Integration Docs
+        </a>
+<a class="w-full sm:w-auto px-space-lg py-space-sm rounded bg-gradient-to-r from-inverse-primary via-primary-container to-primary text-on-primary font-body-sm text-body-sm shadow-[0_0_16px_rgba(160,120,255,0.35)] hover:shadow-[0_0_24px_rgba(208,188,255,0.6)] transition-all text-center" data-path="trial" href="#">
+          Create Your Own Cluster →
+        </a>
+</div>
+</div>
+</div>
+<!-- Interactive Logic Script -->
+<script>
+    (function initSandbox() {
+      // Internal State
+      let isStreaming = true;
+      let pollInterval = 1000;
+      let activeScenario = 'normal';
+      let selectedNodeId = 'node-stripe';
+      let timerId = null;
+
+      const nodeData = {
+        'node-stripe': {
+          name: 'Stripe Gateway V3',
+          rps: '4,120',
+          p99: '18.4ms',
+          status: 'online',
+          mem: '54%',
+          cpu: '38%',
+          logPrefix: 'stripe-gw',
+          category: 'payments'
+        },
+        'node-aws': {
+          name: 'AWS Cluster US-East',
+          rps: '12,890',
+          p99: '22.1ms',
+          status: 'online',
+          mem: '71%',
+          cpu: '64%',
+          logPrefix: 'k8s-useast',
+          category: 'cloud'
+        },
+        'node-postgres': {
+          name: 'Postgres Primary DB',
+          rps: '648 conn',
+          p99: '14.0ms',
+          status: 'online',
+          mem: '82%',
+          cpu: '41%',
+          logPrefix: 'pg-prim-01',
+          category: 'storage'
+        },
+        'node-crypto': {
+          name: 'Crypto Clearing Node',
+          rps: '890 blk/min',
+          p99: '48.0ms',
+          status: 'syncing',
+          mem: '43%',
+          cpu: '55%',
+          logPrefix: 'clearing-mesh',
+          category: 'payments'
+        },
+        'node-threat': {
+          name: 'Threat Sentinel AI',
+          rps: '1.28 GB/s',
+          p99: '3.1ms',
+          status: 'online',
+          mem: '67%',
+          cpu: '79%',
+          logPrefix: 'sentinel-l7',
+          category: 'security'
+        },
+        'node-auth': {
+          name: 'OAuth SSO Vault',
+          rps: '9,410 /sec',
+          p99: '1.8ms',
+          status: 'online',
+          mem: '32%',
+          cpu: '24%',
+          logPrefix: 'vault-sso',
+          category: 'security'
+        },
+        'node-redis': {
+          name: 'Redis Cache Layer',
+          rps: '64.2k ops',
+          p99: '0.4ms',
+          status: 'online',
+          mem: '58%',
+          cpu: '18%',
+          logPrefix: 'redis-cache',
+          category: 'storage'
+        },
+        'node-worker': {
+          name: 'EU Edge Worker',
+          rps: '120 req/s',
+          p99: '2.1ms',
+          status: 'idle',
+          mem: '14%',
+          cpu: '8%',
+          logPrefix: 'worker-eu-fra',
+          category: 'cloud'
+        }
+      };
+
+      // Elements
+      const streamToggle = document.getElementById('streamToggle');
+      const streamPing = document.getElementById('streamPing');
+      const streamStatusText = document.getElementById('streamStatusText');
+      const scenarioSelector = document.getElementById('scenarioSelector');
+      const scenarioResetBtn = document.getElementById('scenarioResetBtn');
+      const bufferStats = document.getElementById('bufferStats');
+      const kpiVolume = document.getElementById('kpiVolume');
+      const kpiErrors = document.getElementById('kpiErrors');
+      const kpiErrorCount = document.getElementById('kpiErrorCount');
+      const kpiErrorBar = document.getElementById('kpiErrorBar');
+      const kpiLatency = document.getElementById('kpiLatency');
+      const kpiLatencyBar = document.getElementById('kpiLatencyBar');
+      const trafficIngestVal = document.getElementById('trafficIngestVal');
+      const barPayments = document.getElementById('barPayments');
+      const barCloud = document.getElementById('barCloud');
+      const barStorage = document.getElementById('barStorage');
+      const barSecurity = document.getElementById('barSecurity');
+      const inspectorLog = document.getElementById('inspectorLogConsole');
+      const inspectSelectedBadge = document.getElementById('inspectSelectedBadge');
+      const inspectRps = document.getElementById('inspectRps');
+      const inspectTailLatency = document.getElementById('inspectTailLatency');
+      const jsonViewer = document.getElementById('jsonViewer');
+      const queryInput = document.getElementById('queryInput');
+      const runQueryBtn = document.getElementById('runQueryBtn');
+      const queryOutputBox = document.getElementById('queryOutputBox');
+      const triggerProbeBtn = document.getElementById('triggerProbeBtn');
+
+      // Scenario State Handlers
+      function applyScenario(scenario) {
+        activeScenario = scenario;
+        const pgP99 = document.getElementById('postgresP99');
+        const pgBadge = document.getElementById('postgresBadge');
+        const pgDot = document.getElementById('postgresStatusDot');
+        const threatDrops = document.getElementById('threatDrops');
+        const threatBadge = document.getElementById('threatBadge');
+        const threatDot = document.getElementById('threatStatusDot');
+
+        if (scenario === 'normal') {
+          kpiVolume.textContent = '$207.6k';
+          kpiErrors.textContent = '0.012%';
+          kpiErrors.className = 'font-headline-lg text-headline-lg text-tertiary';
+          kpiErrorCount.textContent = '3 total / 24h';
+          kpiErrorBar.style.width = '4%';
+          kpiLatency.textContent = '24ms';
+          kpiLatencyBar.style.width = '28%';
+          trafficIngestVal.textContent = '4.88 Gbps';
+          barPayments.style.width = '32%';
+          barCloud.style.width = '28%';
+          barStorage.style.width = '24%';
+          barSecurity.style.width = '16%';
+
+          if (pgP99) pgP99.textContent = '14ms';
+          if (pgBadge) { pgBadge.textContent = 'HEALTHY'; pgBadge.className = 'text-tertiary font-bold'; }
+          if (pgDot) pgDot.className = 'w-2 h-2 rounded-full bg-tertiary animate-pulse';
+
+          if (threatDrops) threatDrops.textContent = '0.003%';
+          if (threatBadge) { threatBadge.textContent = 'SECURE'; threatBadge.className = 'text-tertiary font-bold'; }
+          if (threatDot) threatDot.className = 'w-2 h-2 rounded-full bg-tertiary animate-pulse';
+
+          addLogEntry('Scenario set to: Normal Traffic Baseline');
+        } else if (scenario === 'surge') {
+          kpiVolume.textContent = '$842.1k';
+          kpiErrors.textContent = '0.048%';
+          kpiErrors.className = 'font-headline-lg text-headline-lg text-secondary';
+          kpiErrorCount.textContent = '29 total / 24h';
+          kpiErrorBar.style.width = '18%';
+          kpiLatency.textContent = '62ms';
+          kpiLatencyBar.style.width = '60%';
+          trafficIngestVal.textContent = '16.42 Gbps';
+          barPayments.style.width = '55%';
+          barCloud.style.width = '25%';
+          barStorage.style.width = '12%';
+          barSecurity.style.width = '8%';
+
+          addLogEntry('[SURGE] Influx +340% auto-scaling replicas triggered');
+        } else if (scenario === 'dbspike') {
+          kpiLatency.textContent = '148ms';
+          kpiLatencyBar.style.width = '85%';
+          if (pgP99) pgP99.textContent = '428ms';
+          if (pgBadge) { pgBadge.textContent = 'DEGRADED'; pgBadge.className = 'text-error font-bold'; }
+          if (pgDot) pgDot.className = 'w-2 h-2 rounded-full bg-error animate-ping';
+          trafficIngestVal.textContent = '5.10 Gbps';
+
+          addLogEntry('[ALERT] Postgres locks elevated: query duration exceeded 400ms');
+        } else if (scenario === 'ddos') {
+          kpiErrors.textContent = '1.824%';
+          kpiErrors.className = 'font-headline-lg text-headline-lg text-error';
+          kpiErrorCount.textContent = '1,490 dropped / sec';
+          kpiErrorBar.style.width = '78%';
+          trafficIngestVal.textContent = '19.80 Gbps';
+          if (threatDrops) threatDrops.textContent = '18.4% (Mitigated)';
+          if (threatBadge) { threatBadge.textContent = 'UNDER ATTACK'; threatBadge.className = 'text-error font-bold'; }
+          if (threatDot) threatDot.className = 'w-2 h-2 rounded-full bg-error animate-ping';
+
+          addLogEntry('[SECURITY] Ingress SYN-flood detected: Sentinel firewall engaged');
+        }
+        updateInspector();
+      }
+
+      function addLogEntry(message) {
+        if (!inspectorLog) return;
+        const now = new Date();
+        const timeStr = now.toTimeString().split(' ')[0];
+        const row = document.createElement('div');
+        row.className = 'text-outline';
+        row.innerHTML = `<span class="text-primary">[${timeStr}]</span> ${message}`;
+        inspectorLog.prepend(row);
+        if (inspectorLog.children.length > 30) {
+          inspectorLog.removeChild(inspectorLog.lastChild);
+        }
+      }
+
+      function updateInspector() {
+        const data = nodeData[selectedNodeId] || nodeData['node-stripe'];
+        if (inspectSelectedBadge) inspectSelectedBadge.textContent = data.name;
+        if (inspectRps) inspectRps.innerHTML = `${data.rps} <span class="text-outline text-xs">req/sec</span>`;
+        if (inspectTailLatency) inspectTailLatency.innerHTML = `${data.p99} <span class="text-outline text-xs">ms</span>`;
+        if (jsonViewer) {
+          jsonViewer.textContent = JSON.stringify({
+            node_id: selectedNodeId,
+            name: data.name,
+            status: data.status,
+            active_scenario: activeScenario,
+            metrics: {
+              rps_sample: data.rps,
+              p99_latency: data.p99,
+              memory: data.mem,
+              cpu: data.cpu
+            },
+            timestamp_utc: new Date().toISOString()
+          }, null, 2);
+        }
+      }
+
+      // Card selection click
+      document.querySelectorAll('.node-card').forEach(card => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.node-card').forEach(c => c.classList.remove('ring-1', 'ring-primary'));
+          card.classList.add('ring-1', 'ring-primary');
+          selectedNodeId = card.getAttribute('data-node-id');
+          updateInspector();
+          addLogEntry(`Inspecting active node: ${nodeData[selectedNodeId]?.name || selectedNodeId}`);
+        });
+      });
+
+      // Stream Toggle Button
+      if (streamToggle) {
+        streamToggle.addEventListener('click', () => {
+          isStreaming = !isStreaming;
+          if (isStreaming) {
+            streamPing.classList.remove('hidden');
+            streamStatusText.textContent = 'LIVE STREAMING ACTIVE';
+            streamToggle.className = 'flex items-center gap-2 px-space-md py-1.5 rounded-full bg-tertiary/10 text-tertiary font-label-caps text-label-caps hover:bg-tertiary/20 transition-all select-none';
+            startLoop();
+            addLogEntry('Cluster ingestion pipeline resumed');
+          } else {
+            streamPing.classList.add('hidden');
+            streamStatusText.textContent = 'STREAM PAUSED';
+            streamToggle.className = 'flex items-center gap-2 px-space-md py-1.5 rounded-full bg-surface-container-high text-outline font-label-caps text-label-caps hover:bg-surface-container-highest transition-all select-none';
+            stopLoop();
+            addLogEntry('Stream paused by user');
+          }
+        });
+      }
+
+      // Scenario change
+      if (scenarioSelector) {
+        scenarioSelector.addEventListener('change', (e) => {
+          applyScenario(e.target.value);
+        });
+      }
+
+      // Reset
+      if (scenarioResetBtn) {
+        scenarioResetBtn.addEventListener('click', () => {
+          if (scenarioSelector) scenarioSelector.value = 'normal';
+          applyScenario('normal');
+        });
+      }
+
+      // Poll rates
+      document.querySelectorAll('.poll-rate-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.poll-rate-btn').forEach(b => {
+            b.className = 'poll-rate-btn px-2.5 py-0.5 rounded text-outline hover:text-on-surface font-code-sm text-code-sm';
+          });
+          btn.className = 'poll-rate-btn px-2.5 py-0.5 rounded text-on-surface bg-primary/20 text-primary font-code-sm text-code-sm';
+          pollInterval = parseInt(btn.getAttribute('data-rate'), 10) || 1000;
+          if (isStreaming) {
+            stopLoop();
+            startLoop();
+          }
+        });
+      });
+
+      // Channel filters
+      document.querySelectorAll('.channel-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.channel-filter-btn').forEach(b => {
+            b.className = 'channel-filter-btn px-3 py-1 rounded-full text-on-surface-variant bg-surface-container-high hover:bg-surface-container-highest font-code-sm text-code-sm transition-all';
+          });
+          btn.className = 'channel-filter-btn px-3 py-1 rounded-full text-on-primary bg-primary-container font-code-sm text-code-sm';
+          const cat = btn.getAttribute('data-category');
+          document.querySelectorAll('.node-card').forEach(node => {
+            if (cat === 'all' || node.getAttribute('data-category') === cat) {
+              node.style.display = 'block';
+            } else {
+              node.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      // Status filters
+      document.querySelectorAll('.status-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.status-filter-btn').forEach(b => {
+            b.className = 'status-filter-btn px-2.5 py-0.5 rounded text-outline hover:text-on-surface font-label-caps text-label-caps';
+          });
+          btn.className = 'status-filter-btn px-2.5 py-0.5 rounded text-tertiary bg-tertiary/10 font-label-caps text-label-caps';
+          const st = btn.getAttribute('data-status');
+          document.querySelectorAll('.node-card').forEach(node => {
+            if (st === 'all' || node.getAttribute('data-status') === st) {
+              node.style.display = 'block';
+            } else {
+              node.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      // Tab switcher in inspector
+      document.querySelectorAll('.inspect-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.inspect-tab-btn').forEach(b => {
+            b.className = 'inspect-tab-btn py-1 rounded text-outline hover:text-on-surface font-code-sm text-code-sm';
+          });
+          btn.className = 'inspect-tab-btn py-1 rounded bg-surface-container-high text-on-surface font-code-sm text-code-sm';
+
+          const tab = btn.getAttribute('data-tab');
+          const t1 = document.getElementById('tabContentTelemetry');
+          const t2 = document.getElementById('tabContentMemory');
+          const t3 = document.getElementById('tabContentJson');
+
+          if (t1) t1.classList.add('hidden');
+          if (t2) t2.classList.add('hidden');
+          if (t3) t3.classList.add('hidden');
+
+          if (tab === 'telemetry' && t1) t1.classList.remove('hidden');
+          if (tab === 'memory' && t2) t2.classList.remove('hidden');
+          if (tab === 'json' && t3) t3.classList.remove('hidden');
+        });
+      });
+
+      // Probe Trigger
+      if (triggerProbeBtn) {
+        triggerProbeBtn.addEventListener('click', () => {
+          triggerProbeBtn.textContent = 'Probing Kernel eBPF...';
+          setTimeout(() => {
+            triggerProbeBtn.innerHTML = '<span class="material-symbols-outlined text-sm text-primary">play_arrow</span> Dispatch Diagnostic Probe';
+            addLogEntry(`Probe verified on ${selectedNodeId}: ZERO packet drop, 100% ACK`);
+          }, 600);
+        });
+      }
+
+      // Query Presets & Execution
+      document.querySelectorAll('.query-preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const q = btn.getAttribute('data-q');
+          if (queryInput) queryInput.value = q;
+        });
+      });
+
+      if (runQueryBtn) {
+        runQueryBtn.addEventListener('click', () => {
+          const query = queryInput ? queryInput.value : '';
+          const randomLatency = (0.9 + Math.random() * 0.8).toFixed(2);
+          const count = Math.floor(Math.random() * 5) + 3;
+          if (queryOutputBox) {
+            queryOutputBox.innerHTML = `
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-tertiary"></span>
+                <span>Result: <strong class="text-on-surface">${count} series returned</strong> in ${randomLatency}ms &bull; Query evaluated OK</span>
+              </div>
+              <span class="text-tertiary font-code-sm text-code-sm">200 SUCCESS</span>
+            `;
+          }
+          addLogEntry(`Engine executed: "${query.substring(0, 32)}..." in ${randomLatency}ms`);
+        });
+      }
+
+      // Live Loop
+      function tick() {
+        if (!isStreaming) return;
+        const randomPkt = Math.floor(1400 + Math.random() * 220);
+        if (bufferStats) bufferStats.textContent = `${randomPkt.toLocaleString()} pkts/sec`;
+
+        // Small jitter on active selected node throughput
+        if (selectedNodeId && nodeData[selectedNodeId]) {
+          const card = document.querySelector(`[data-node-id="${selectedNodeId}"]`);
+          if (card) {
+            const tp = card.querySelector('.node-throughput');
+            if (tp && selectedNodeId === 'node-stripe') {
+              const val = Math.floor(4100 + Math.random() * 80);
+              tp.textContent = `${val.toLocaleString()} tx/s`;
+              if (inspectRps) inspectRps.innerHTML = `${val.toLocaleString()} <span class="text-outline text-xs">req/sec</span>`;
+            }
+          }
+        }
+      }
+
+      function startLoop() {
+        if (timerId) clearInterval(timerId);
+        timerId = setInterval(tick, pollInterval);
+      }
+
+      function stopLoop() {
+        if (timerId) clearInterval(timerId);
+      }
+
+      // Init
+      startLoop();
+      updateInspector();
+    })();
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest text-on-surface-variant mt-margin"><div class="h-px w-full bg-gradient-to-r from-transparent via-primary-container/30 to-transparent"></div><div class="max-w-7xl mx-auto px-gutter py-space-xl"><div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-space-xl mb-space-xl"><div class="col-span-2 lg:col-span-1"><div class="flex items-center gap-space-sm mb-space-sm"><img alt="Telemetry Hub Logo" class="h-6 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBP73cDwUbUgVxMKIBKkx3llAV6TIzOr2cN8etSln3isXBr1-vcs2fwjTALY4mQZQoORoEGlJ5XChd58erV8DkTuhCrehUe7UR988co_k8v8Uvoa4N-eQIO5h4ZI1Yl2wwTJGaHXEOBfVv7NP1dJWbwQ_aviTxi1n_pGaOgk9jjKmmD9uj20zWnLVyLHCtCe6SZqkJkLz0oM-FEAWaQEezFE6xgvfvAHWf6bcLHExyN"/><span class="font-headline-sm text-headline-sm text-on-surface">Telemetry Hub</span></div><p class="font-body-sm text-body-sm text-outline mb-space-md max-w-xs">The low-latency observability fabric designed for mission-critical distributed systems and edge runtimes.</p><div class="inline-flex items-center gap-2 px-space-sm py-1 rounded-full bg-tertiary/10 font-label-caps text-label-caps text-tertiary"><span class="w-2 h-2 rounded-full bg-tertiary animate-ping"></span>All Systems Normal (99.99%)</div></div><div><div class="font-headline-sm text-headline-sm text-on-surface mb-space-md">Product</div><ul class="space-y-space-sm"><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">Metrics</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="features" href="#">Distributed Tracing</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="features" href="#">Edge Telemetry</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="features" href="#">Synthetic Probes</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="pricing" href="#">Pricing</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">Changelog</a></li></ul></div><div><div class="font-headline-sm text-headline-sm text-on-surface mb-space-md">Developers</div><ul class="space-y-space-sm"><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="documentation" href="#">API Docs</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="documentation" href="#">SDKs &amp; Libraries</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="documentation" href="#">CLI Toolchain</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">System Status</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">GitHub Core</a></li></ul></div><div><div class="font-headline-sm text-headline-sm text-on-surface mb-space-md">Company</div><ul class="space-y-space-sm"><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">About Us</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">Engineering Blog</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">Careers</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">Security &amp; Compliance</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">Privacy Policy</a></li></ul></div><div><div class="font-headline-sm text-headline-sm text-on-surface mb-space-md">Connect</div><ul class="space-y-space-sm"><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">Twitter / X</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">Discord Community</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">Slack Fleet</a></li><li class="font-body-sm text-body-sm hover:text-on-surface transition-colors"><a data-path="product" href="#">Status Feed</a></li></ul></div></div><div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md text-outline font-body-sm text-body-sm"><p>© 2025 Telemetry Hub Inc. All rights reserved.</p><div class="flex items-center gap-space-lg"><a class="hover:text-on-surface transition-colors" data-path="product" href="#">Terms of Service</a><a class="hover:text-on-surface transition-colors" data-path="product" href="#">Trust Center</a><a class="hover:text-on-surface transition-colors" data-path="product" href="#">SOC2 Report</a></div></div></div></footer></body></html>
